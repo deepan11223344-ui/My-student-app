@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>School App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #f5f6fa;
+            overflow-x: hidden;
+        }
+
+        input,
+        textarea,
+        select {
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px !important;
+        }
+
+        /* ── COLORS ── */
+        :root {
+            --orange: #f97316;
+            --orange-dark: #ea580c;
+            --orange-light: #fff7ed;
+            --orange-mid: #ffedd5;
+            --red: #ef4444;
+            --green: #22c55e;
+            --blue: #3b82f6;
+            --purple: #a855f7;
+            --yellow: #eab308;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+        }
+
+        /* ── LAYOUT ── */
+        #app {
+            max-width: 430px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .view {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .view.active {
+            display: flex;
+        }
+
+        .page-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            padding-bottom: 24px;
+        }
+
+        /* ── HEADER ── */
+        .header {
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            color: white;
+            padding: 16px;
+            flex-shrink: 0;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .header-sub {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        .header-right {
+            margin-left: auto;
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: background 0.2s;
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .notif-dot {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 8px;
+            height: 8px;
+            background: var(--red);
+            border-radius: 50%;
+            border: 2px solid var(--orange-dark);
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* ── STATS ROW ── */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            padding: 10px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .stat-num {
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .stat-lbl {
+            font-size: 11px;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+
+        /* ── CARDS ── */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+            margin-bottom: 14px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--gray-800);
+        }
+
+        .view-all {
+            color: var(--orange);
+            font-size: 13px;
+            font-weight: 700;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* ── MENU GRID ── */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 6px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+            cursor: pointer;
+            border: none;
+            transition: all 0.15s;
+            gap: 6px;
+        }
+
+        .menu-item:active {
+            transform: scale(0.95);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--orange-mid);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .menu-label {
+            font-size: 11px;
+            color: var(--gray-600);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* ── ASSIGNMENT ITEM ── */
+        .assign-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: 14px;
+            margin-bottom: 8px;
+        }
+
+        .assign-bar {
+            width: 4px;
+            height: 48px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .assign-title {
+            font-weight: 700;
+            color: var(--gray-800);
+            font-size: 14px;
+        }
+
+        .assign-sub {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-top: 2px;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .badge-green {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-orange {
+            background: var(--orange-mid);
+            color: var(--orange-dark);
+        }
+
+        .badge-red {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-blue {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-purple {
+            background: #f3e8ff;
+            color: #6b21a8;
+        }
+
+        /* ── EVENT ITEM ── */
+        .event-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            background: var(--orange-light);
+            border-radius: 14px;
+            margin-bottom: 8px;
+        }
+
+        .event-date-box {
+            width: 52px;
+            height: 52px;
+            background: var(--orange-mid);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .event-day {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--orange-dark);
+            line-height: 1;
+        }
+
+        .event-mon {
+            font-size: 10px;
+            color: var(--orange);
+            font-weight: 700;
+        }
+
+        .event-title {
+            font-weight: 800;
+            color: var(--gray-800);
+            font-size: 14px;
+        }
+
+        .event-meta {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-top: 3px;
+        }
+
+        /* ── SIDEBAR ── */
+        #sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+        }
+
+        #sidebar-overlay.open {
+            display: block;
+        }
+
+        #sidebar {
+            position: fixed;
+            left: -280px;
+            top: 0;
+            bottom: 0;
+            width: 280px;
+            background: white;
+            z-index: 101;
+            transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            max-width: 430px;
+        }
+
+        #sidebar.open {
+            left: 0;
+        }
+
+        .sidebar-head {
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            padding: 24px 16px;
+            color: white;
+        }
+
+        .sidebar-avatar {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-name {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .sidebar-role {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        .sidebar-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            width: 36px;
+            height: 36px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 14px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            color: var(--gray-700);
+            font-family: 'Nunito', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            transition: background 0.15s;
+            margin-bottom: 2px;
+        }
+
+        .sidebar-item:hover {
+            background: var(--orange-light);
+        }
+
+        .sidebar-item .si-icon {
+            font-size: 20px;
+            width: 32px;
+            text-align: center;
+        }
+
+        .sidebar-item .si-arrow {
+            margin-left: auto;
+            color: var(--gray-400);
+            font-size: 14px;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: var(--gray-200);
+            margin: 10px 0;
+        }
+
+        .sidebar-logout {
+            color: var(--red) !important;
+        }
+
+        .sidebar-logout:hover {
+            background: #fee2e2 !important;
+        }
+
+        /* ── FORMS ── */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 14px;
+            font-size: 15px;
+            font-family: 'Nunito', sans-serif;
+            color: var(--gray-800);
+            background: white;
+            outline: none;
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 800;
+            font-family: 'Nunito', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--orange);
+            border: 2px solid var(--orange);
+            border-radius: 14px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            font-family: 'Nunito', sans-serif;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--orange-light);
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            border: 1px solid #fca5a5;
+            color: #b91c1c;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            color: #166534;
+        }
+
+        /* ── LOGIN / REGISTER ── */
+        .auth-screen-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f97316, #ea580c, #dc2626);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow: hidden;
+        }
+
+        .auth-page-title {
+            color: white;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .auth-box {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .auth-tabs {
+            display: flex;
+            background: #f3f4f6;
+            padding: 6px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            background: transparent;
+            color: var(--gray-500);
+            transition: all 0.2s;
+        }
+
+        .auth-tab.active {
+            background: white;
+            color: var(--orange);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+            font-size: 18px;
+        }
+
+        .input-eye {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .auth-box .form-input {
+            padding-left: 48px;
+            padding-right: 48px;
+            height: 56px;
+            background: white;
+            border: 1.5px solid #f3f4f6;
+        }
+
+        .auth-box .form-input:focus {
+            border-color: var(--orange);
+            background: white;
+        }
+
+        .auth-box .btn-primary {
+            height: 56px;
+            font-size: 18px;
+            margin-top: 8px;
+            background: linear-gradient(135deg, #ff6b00, #ff4d00);
+        }
+
+        .no-scroll {
+            overflow: hidden !important;
+            height: 100vh;
+        }
+
+        /* ── ATTENDANCE CIRCLE ── */
+        .att-circle-wrap {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 16px;
+        }
+
+        .att-circle-wrap svg {
+            transform: rotate(-90deg);
+        }
+
+        .att-inner {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .att-pct {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--orange);
+        }
+
+        .att-lbl {
+            font-size: 12px;
+            color: var(--gray-500);
+            font-weight: 700;
+        }
+
+        .att-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .att-row:last-child {
+            border-bottom: none;
+        }
+
+        /* ── RESULT ── */
+        .result-item {
+            background: var(--gray-50);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+        }
+
+        .result-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .result-exam {
+            font-weight: 800;
+            color: var(--gray-800);
+            font-size: 15px;
+        }
+
+        .result-pct {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--orange);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--orange), var(--orange-dark));
+            border-radius: 8px;
+            transition: width 0.5s;
+        }
+
+        /* ── FEE ── */
+        .fee-hero {
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            border-radius: 20px;
+            padding: 24px;
+            color: white;
+            margin-bottom: 14px;
+        }
+
+        .fee-hero-total {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .fee-hero-amount {
+            font-size: 36px;
+            font-weight: 900;
+            margin: 4px 0 16px;
+        }
+
+        .fee-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .fee-stat {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .fee-stat-num {
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .fee-stat-lbl {
+            font-size: 11px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        .fee-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .fee-row:last-child {
+            border-bottom: none;
+        }
+
+        /* ── PROFILE ── */
+        .profile-hero {
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            padding: 32px 16px 48px;
+            text-align: center;
+            color: white;
+        }
+
+        .profile-avatar {
+            width: 88px;
+            height: 88px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            font-size: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .profile-info {
+            font-size: 14px;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            margin: -24px 16px 16px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-100);
+            font-size: 14px;
+        }
+
+        .profile-row:last-child {
+            border-bottom: none;
+        }
+
+        .profile-key {
+            color: var(--gray-500);
+            font-weight: 700;
+        }
+
+        .profile-val {
+            color: var(--gray-800);
+            font-weight: 700;
+        }
+
+        /* ── GENERIC SECTIONS ── */
+        .section-item {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .section-item-title {
+            font-weight: 800;
+            color: var(--gray-800);
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .section-item-sub {
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+
+        /* ── GALLERY ── */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .gallery-cell {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--orange-mid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        /* ── POLL ── */
+        .poll-opt {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .poll-opt.selected {
+            background: var(--orange-light);
+            border-color: var(--orange);
+        }
+
+        .poll-opt-radio {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--gray-300);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .poll-opt.selected .poll-opt-radio {
+            border-color: var(--orange);
+            background: var(--orange);
+        }
+
+        .poll-opt.selected .poll-opt-radio::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .poll-bar-wrap {
+            height: 6px;
+            background: var(--gray-200);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 6px;
+            flex: 1;
+        }
+
+        .poll-bar {
+            height: 100%;
+            background: var(--orange);
+            border-radius: 6px;
+        }
+
+        .poll-pct {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--orange);
+            width: 32px;
+            text-align: right;
+        }
+
+        /* ── ONLINE CLASS ── */
+        .class-item {
+            background: linear-gradient(135deg, #1e3a5f, #1e40af);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .class-item-title {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .class-item-meta {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-bottom: 14px;
+        }
+
+        .class-join-btn {
+            background: white;
+            color: #1e40af;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* ── BIRTHDAY ── */
+        .bday-item {
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 12px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .bday-emoji {
+            font-size: 44px;
+        }
+
+        .bday-name {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .bday-detail {
+            font-size: 13px;
+            opacity: 0.85;
+            margin-top: 3px;
+        }
+
+        /* ── BEHAVIOR ── */
+        .behavior-item {
+            padding: 14px;
+            background: var(--gray-50);
+            border-radius: 14px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--orange);
+        }
+
+        .behavior-title {
+            font-weight: 800;
+            color: var(--gray-800);
+            font-size: 14px;
+        }
+
+        .behavior-sub {
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-top: 4px;
+        }
+
+        /* ── NEWS / BLOG / CIRCULAR ── */
+        .news-item {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+            margin-bottom: 12px;
+        }
+
+        .news-img {
+            height: 120px;
+            background: var(--orange-mid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .news-body {
+            padding: 14px;
+        }
+
+        .news-title {
+            font-weight: 800;
+            color: var(--gray-800);
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .news-sub {
+            font-size: 13px;
+            color: var(--gray-500);
+            line-height: 1.5;
+        }
+
+        .news-date {
+            font-size: 12px;
+            color: var(--gray-400);
+            margin-top: 8px;
+            font-weight: 700;
+        }
+
+        /* ── HOMEWORK ── */
+        .hw-item {
+            background: white;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            display: flex;
+            gap: 12px;
+        }
+
+        .hw-subject-tag {
+            background: var(--orange-mid);
+            color: var(--orange-dark);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 20px;
+            align-self: flex-start;
+        }
+
+        .hw-title {
+            font-weight: 800;
+            color: var(--gray-800);
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .hw-due {
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+
+        /* ── CALENDAR ── */
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .cal-day-label {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--gray-500);
+            padding: 6px 0;
+        }
+
+        .cal-day {
+            text-align: center;
+            padding: 8px 4px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .cal-day:hover {
+            background: var(--orange-light);
+        }
+
+        .cal-day.today {
+            background: var(--orange);
+            color: white;
+        }
+
+        .cal-day.has-event {
+            position: relative;
+        }
+
+        .cal-day.has-event::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            background: var(--orange);
+            border-radius: 50%;
+        }
+
+        .cal-day.today.has-event::after {
+            background: white;
+        }
+
+        .cal-day.empty {
+            pointer-events: none;
+        }
+
+        .cal-month-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .cal-month-title {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--gray-800);
+        }
+
+        .cal-nav-btn {
+            background: var(--gray-100);
+            border: none;
+            border-radius: 10px;
+            width: 36px;
+            height: 36px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: 900;
+            color: var(--gray-600);
+        }
+
+        /* ── MY CLASS ── */
+        .class-student {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: 14px;
+            margin-bottom: 8px;
+        }
+
+        .cs-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .cs-name {
+            font-weight: 800;
+            color: var(--gray-800);
+            font-size: 14px;
+        }
+
+        .cs-roll {
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+
+        /* ── ACTIVITY ── */
+        .activity-item {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .act-timeline {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .act-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--orange);
+            flex-shrink: 0;
+            border: 3px solid var(--orange-mid);
+        }
+
+        .act-line {
+            flex: 1;
+            width: 2px;
+            background: var(--gray-200);
+            margin-top: 4px;
+        }
+
+        .act-content {
+            flex: 1;
+            padding-top: 0;
+        }
+
+        .act-title {
+            font-weight: 800;
+            color: var(--gray-800);
+            font-size: 14px;
+        }
+
+        .act-date {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-top: 3px;
+        }
+
+        .act-body {
+            font-size: 13px;
+            color: var(--gray-600);
+            margin-top: 6px;
+            background: var(--gray-50);
+            border-radius: 10px;
+            padding: 10px;
+            line-height: 1.5;
+        }
+
+        /* ── TOAST ── */
+        #toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--gray-800);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            z-index: 200;
+            transition: transform 0.3s;
+            white-space: nowrap;
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        #toast.success {
+            background: #166534;
+        }
+
+        #toast.error {
+            background: #991b1b;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+
+        <!-- ═══ LOADING ═══ -->
+        <div id="view-loading" class="view"
+            style="background:linear-gradient(135deg,#f97316,#ea580c,#dc2626);min-height:100vh;align-items:center;justify-content:center;flex-direction:column;gap:20px;">
+            <div style="font-size:72px;animation:pulse 1s infinite alternate;">🎓</div>
+            <div style="color:white;font-size:22px;font-weight:900;">School App</div>
+            <div style="color:rgba(255,255,255,0.85);font-size:14px;font-weight:600;margin-top:-8px;">Loading your
+                dashboard...</div>
+            <div
+                style="width:180px;height:6px;background:rgba(255,255,255,0.3);border-radius:6px;overflow:hidden;margin-top:8px;">
+                <div id="load-bar"
+                    style="height:100%;background:white;border-radius:6px;width:0%;transition:width 3s linear;">
+                </div>
+            </div>
+        </div>
+        <style>
+            @keyframes pulse {
+                from {
+                    transform: scale(1)
+                }
+
+                to {
+                    transform: scale(1.1)
+                }
+            }
+        </style>
+
+        <!-- ═══ LOGIN ═══ -->
+        <div id="view-login" class="view active no-scroll">
+            <div class="auth-screen-container">
+                <h2 class="auth-page-title">School Management App</h2>
+                <div class="auth-box">
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" onclick="goTo('login')">Sign In</button>
+                        <button class="auth-tab" onclick="goTo('register')">Sign Up</button>
+                    </div>
+
+                    <div id="login-error" class="alert alert-error" style="display:none"></div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉️</span>
+                            <input id="login-email" type="email" class="form-input" placeholder="rahul@school.edu" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input id="login-pass" type="password" class="form-input" placeholder="••••••••" />
+                            <span class="input-eye" onclick="togglePass('login-pass')">👁️</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" onclick="doLogin()">Sign In</button>
+
+                    <div class="demo-box" style="margin-top: 20px;">
+                        <strong>Quick Demo:</strong><br />
+                        Email: <strong>student@school.com</strong> | Pass: <strong>123456</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ REGISTER ═══ -->
+        <div id="view-register" class="view no-scroll">
+            <div class="auth-screen-container">
+                <h2 class="auth-page-title">School Management App</h2>
+                <div class="auth-box">
+                    <div class="auth-tabs">
+                        <button class="auth-tab" onclick="goTo('login')">Sign In</button>
+                        <button class="auth-tab active" onclick="goTo('register')">Sign Up</button>
+                    </div>
+
+                    <div id="reg-error" class="alert alert-error" style="display:none"></div>
+                    <div id="reg-success" class="alert alert-success" style="display:none"></div>
+
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input id="reg-name" type="text" class="form-input" placeholder="Enter full name" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉️</span>
+                            <input id="reg-email" type="email" class="form-input" placeholder="Enter email" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input id="reg-pass" type="password" class="form-input" placeholder="Create password" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Role</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🎓</span>
+                            <select id="reg-role" class="form-select" style="padding-left: 48px;">
+                                <option value="student">Student</option>
+                                <option value="parent">Parent</option>
+                                <option value="teacher">Teacher</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" onclick="doRegister()">Sign Up</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ DASHBOARD ═══ -->
+        <div id="view-dashboard" class="view" style="flex-direction: column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="icon-btn" onclick="openSidebar()">☰</button>
+                    <div>
+                        <h1>Dashboard</h1>
+                        <div class="header-sub" id="dash-welcome">Welcome!</div>
+                    </div>
+                    <div class="header-right">
+                        <button class="icon-btn" onclick="goTo('notifications')">
+                            🔔<span class="notif-dot"></span>
+                        </button>
+                        <button class="icon-btn" onclick="doLogout()">🚪</button>
+                    </div>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-num">87%</div>
+                        <div class="stat-lbl">Attendance</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">3</div>
+                        <div class="stat-lbl">Pending</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">5</div>
+                        <div class="stat-lbl">Events</div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-content">
+                <!-- Quick Menu 1 -->
+                <div class="menu-grid">
+                    <button class="menu-item" onclick="goTo('myclass')">
+                        <div class="menu-icon">👥</div>
+                        <div class="menu-label">My Class</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('assignment')">
+                        <div class="menu-icon">📋</div>
+                        <div class="menu-label">Assignment</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('circular')">
+                        <div class="menu-icon">📄</div>
+                        <div class="menu-label">Circular</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('calendar')">
+                        <div class="menu-icon">📅</div>
+                        <div class="menu-label">Calendar</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('event')">
+                        <div class="menu-icon">⭐</div>
+                        <div class="menu-label">Event</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('activity')">
+                        <div class="menu-icon">📈</div>
+                        <div class="menu-label">Activity</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('gallery')">
+                        <div class="menu-icon">🖼️</div>
+                        <div class="menu-label">Gallery</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('blog')">
+                        <div class="menu-icon">📖</div>
+                        <div class="menu-label">Blog</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('poll')">
+                        <div class="menu-icon">✅</div>
+                        <div class="menu-label">Poll</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('birthday')">
+                        <div class="menu-icon">🎂</div>
+                        <div class="menu-label">Birthday</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('onlineclass')">
+                        <div class="menu-icon">🎬</div>
+                        <div class="menu-label">Online Class</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('query')">
+                        <div class="menu-icon">❓</div>
+                        <div class="menu-label">Query</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('studentinfo')">
+                        <div class="menu-icon">🪪</div>
+                        <div class="menu-label">Student Info</div>
+                    </button>
+                </div>
+
+                <!-- Recent Assignments -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📋 Recent Assignments</div>
+                        <button class="view-all" onclick="goTo('assignment')">View All →</button>
+                    </div>
+                    <div class="assign-item">
+                        <div class="assign-bar" style="background:#ef4444"></div>
+                        <div style="flex:1">
+                            <div class="assign-title">Math Chapter 5</div>
+                            <div class="assign-sub">Mathematics</div>
+                        </div>
+                        <span class="badge badge-orange">Pending</span>
+                    </div>
+                    <div class="assign-item">
+                        <div class="assign-bar" style="background:#eab308"></div>
+                        <div style="flex:1">
+                            <div class="assign-title">English Essay</div>
+                            <div class="assign-sub">English Language</div>
+                        </div>
+                        <span class="badge badge-orange">Pending</span>
+                    </div>
+                    <div class="assign-item">
+                        <div class="assign-bar" style="background:#22c55e"></div>
+                        <div style="flex:1">
+                            <div class="assign-title">Science Lab Report</div>
+                            <div class="assign-sub">Science</div>
+                        </div>
+                        <span class="badge badge-green">Done</span>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📅 Upcoming Events</div>
+                        <button class="view-all" onclick="goTo('event')">View All →</button>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-date-box">
+                            <div class="event-day">15</div>
+                            <div class="event-mon">MAY</div>
+                        </div>
+                        <div>
+                            <div class="event-title">Annual Sports Day</div>
+                            <div class="event-meta">9:00 AM • School Ground</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-date-box">
+                            <div class="event-day">22</div>
+                            <div class="event-mon">MAY</div>
+                        </div>
+                        <div>
+                            <div class="event-title">Science Exhibition</div>
+                            <div class="event-meta">10:00 AM • Main Hall</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- More Menu -->
+                <div class="menu-grid">
+                    <button class="menu-item" onclick="goTo('homework')">
+                        <div class="menu-icon">📚</div>
+                        <div class="menu-label">Homework</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('news')">
+                        <div class="menu-icon">📰</div>
+                        <div class="menu-label">News</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('behavior')">
+                        <div class="menu-icon">👤</div>
+                        <div class="menu-label">Behavior</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('fee')">
+                        <div class="menu-icon">💰</div>
+                        <div class="menu-label">Fee</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('result')">
+                        <div class="menu-icon">🏆</div>
+                        <div class="menu-label">Result</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('attendance')">
+                        <div class="menu-icon">✔️</div>
+                        <div class="menu-label">Attendance</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('profile')">
+                        <div class="menu-icon">👤</div>
+                        <div class="menu-label">Profile</div>
+                    </button>
+                    <button class="menu-item" onclick="goTo('notifications')">
+                        <div class="menu-icon">🔔</div>
+                        <div class="menu-label">Notice</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ MY CLASS ═══ -->
+        <div id="view-myclass" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>My Class</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div class="card" style="margin-bottom:14px">
+                    <div class="card-title" style="margin-bottom:8px">Class: 10th - A</div>
+                    <div style="font-size:13px;color:var(--gray-500)">Class Teacher: Mrs. Lakshmi • 35 Students</div>
+                </div>
+                <div id="class-list"></div>
+            </div>
+        </div>
+
+        <!-- ═══ ASSIGNMENT ═══ -->
+        <div id="view-assignment" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Assignments</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div id="assign-list"></div>
+            </div>
+        </div>
+
+        <!-- ═══ CIRCULAR ═══ -->
+        <div id="view-circular" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Circulars</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div id="circular-list"></div>
+            </div>
+        </div>
+
+        <!-- ═══ CALENDAR ═══ -->
+        <div id="view-calendar" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Calendar</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div class="card">
+                    <div id="calendar-widget"></div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:10px">Events This Month</div>
+                    <div id="cal-events-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ EVENT ═══ -->
+        <div id="view-event" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Events</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div id="events-list"></div>
+            </div>
+        </div>
+
+        <!-- ═══ ACTIVITY ═══ -->
+        <div id="view-activity" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Activity</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div id="activity-list"></div>
+            </div>
+        </div>
+
+        <!-- ═══ GALLERY ═══ -->
+        <div id="view-gallery" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Gallery</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:10px">School Events 2025</div>
+                    <div class="gallery-grid" id="gallery-grid"></div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:10px">Sports Day 2025</div>
+                    <div class="gallery-grid" id="gallery-grid2"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ BLOG ═══ -->
+        <div id="view-blog" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Blog</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div id="blog-list"></div>
+            </div>
+        </div>
+
+        <!-- ═══ POLL ═══ -->
+        <div id="view-poll" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Poll</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div id="poll-container"></div>
+            </div>
+        </div>
+
+        <!-- ═══ BIRTHDAY ═══ -->
+        <div id="view-birthday" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Birthdays 🎂</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div id="birthday-list"></div>
+            </div>
+        </div>
+
+        <!-- ═══ ONLINE CLASS ═══ -->
+        <div id="view-onlineclass" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Online Classes</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div id="online-list"></div>
+            </div>
+        </div>
+
+        <!-- ═══ QUERY ═══ -->
+        <div id="view-query" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Submit Query</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div class="card">
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <input id="query-subject" type="text" class="form-input" placeholder="Enter query subject" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea id="query-msg" class="form-textarea"
+                            placeholder="Write your query here..."></textarea>
+                    </div>
+                    <button class="btn-primary" onclick="submitQuery()">📤 Submit Query</button>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:10px">Previous Queries</div>
+                    <div id="query-history"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ HOMEWORK ═══ -->
+        <div id="view-homework" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Homework</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div id="hw-list"></div>
+            </div>
+        </div>
+
+        <!-- ═══ NEWS ═══ -->
+        <div id="view-news" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>News</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div id="news-list"></div>
+            </div>
+        </div>
+
+        <!-- ═══ BEHAVIOR ═══ -->
+        <div id="view-behavior" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Behavior Report</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div class="card" style="text-align:center;padding:20px 16px;">
+                    <div style="font-size:48px;margin-bottom:8px">⭐⭐⭐⭐⭐</div>
+                    <div style="font-size:22px;font-weight:900;color:var(--gray-800)">Excellent</div>
+                    <div style="font-size:14px;color:var(--gray-500);margin-top:4px">Overall Behavior Rating</div>
+                </div>
+                <div id="behavior-list"></div>
+            </div>
+        </div>
+
+        <!-- ═══ FEE ═══ -->
+        <div id="view-fee" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Fee Status</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div class="fee-hero">
+                    <div class="fee-hero-total">Total Annual Fee</div>
+                    <div class="fee-hero-amount">₹48,000</div>
+                    <div class="fee-grid">
+                        <div class="fee-stat">
+                            <div class="fee-stat-num">₹36,000</div>
+                            <div class="fee-stat-lbl">Paid</div>
+                        </div>
+                        <div class="fee-stat">
+                            <div class="fee-stat-num">₹12,000</div>
+                            <div class="fee-stat-lbl">Due</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:12px">Payment History</div>
+                    <div id="fee-history"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ RESULT ═══ -->
+        <div id="view-result" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Results</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:12px">Exam Results</div>
+                    <div id="results-list"></div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:12px">Subject Performance</div>
+                    <div id="subject-results"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ ATTENDANCE ═══ -->
+        <div id="view-attendance" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Attendance</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div class="card" style="text-align:center;">
+                    <div class="att-circle-wrap">
+                        <svg width="140" height="140" viewBox="0 0 140 140">
+                            <circle cx="70" cy="70" r="60" stroke="#f3f4f6" stroke-width="10" fill="none" />
+                            <circle cx="70" cy="70" r="60" stroke="#f97316" stroke-width="10" fill="none"
+                                stroke-dasharray="327 377" stroke-linecap="round" />
+                        </svg>
+                        <div class="att-inner">
+                            <div class="att-pct">87%</div>
+                            <div class="att-lbl">Attendance</div>
+                        </div>
+                    </div>
+                    <div style="font-size:14px;color:var(--gray-500);">261 / 300 Days Present</div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:10px">Monthly Breakdown</div>
+                    <div id="att-monthly"></div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:10px">Recent Records</div>
+                    <div id="att-recent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ PROFILE ═══ -->
+        <div id="view-profile" class="view" style="flex-direction:column;">
+            <div class="header" style="text-align:center;padding-bottom:40px;">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>My Profile</h1>
+                    <button class="back-btn" style="opacity:0">‹</button>
+                </div>
+                <div style="margin-top:20px;">
+                    <div style="font-size:56px;margin-bottom:8px">👤</div>
+                    <div style="font-size:22px;font-weight:900" id="profile-name">Student</div>
+                    <div style="font-size:14px;opacity:0.85;margin-top:4px" id="profile-role">Student</div>
+                </div>
+            </div>
+            <div class="page-content" style="margin-top:-20px;">
+                <div class="card">
+                    <div id="profile-details"></div>
+                </div>
+                <button class="btn-primary" style="margin-top:8px" onclick="doLogout()">🚪 Logout</button>
+            </div>
+        </div>
+
+        <!-- ═══ NOTIFICATIONS ═══ -->
+        <div id="view-notifications" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Notifications</h1>
+                </div>
+            </div>
+            <div class="page-content">
+                <div id="notif-list"></div>
+            </div>
+        </div>
+
+        <!-- ═══ STUDENT INFO ═══ -->
+        <div id="view-studentinfo" class="view" style="flex-direction:column;">
+            <div class="header" style="padding-bottom:28px;">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Student Info</h1>
+                    <button class="back-btn" style="opacity:0">‹</button>
+                </div>
+                <div style="text-align:center;margin-top:16px;" id="student-header-info">
+                    <!-- Dynamic Header -->
+                </div>
+            </div>
+            <div class="page-content" style="margin-top:-16px;">
+                <div id="student-info-cards">
+                    <!-- Dynamic Cards -->
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display:flex;gap:12px;margin-top:20px;">
+                    <button id="btn-edit-student" class="btn-secondary" onclick="toggleEditStudent(true)">✏️ Edit
+                        Info</button>
+                    <button id="btn-save-student" class="btn-primary" onclick="saveStudentInfo()"
+                        style="display:none">💾 Save
+                        Details</button>
+                </div>
+                <button id="btn-cancel-student" class="btn-secondary" onclick="toggleEditStudent(false)"
+                    style="display:none;margin-top:10px;border-color:var(--gray-400);color:var(--gray-500)">Cancel</button>
+            </div>
+        </div>
+
+        <!-- ═══ SIDEBAR ═══ -->
+        <div id="sidebar-overlay" onclick="closeSidebar()"></div>
+        <div id="sidebar">
+            <div class="sidebar-head" style="position:relative;">
+                <div class="sidebar-avatar">👤</div>
+                <div class="sidebar-name" id="sb-name">Student</div>
+                <div class="sidebar-role" id="sb-role">student</div>
+                <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+            </div>
+            <div class="sidebar-body">
+                <button class="sidebar-item" onclick="goMenu('dashboard')"><span class="si-icon">🏠</span>Dashboard<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('myclass')"><span class="si-icon">👥</span>My Class<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('assignment')"><span
+                        class="si-icon">📋</span>Assignment<span class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('circular')"><span class="si-icon">📄</span>Circular<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('calendar')"><span class="si-icon">📅</span>Calendar<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('event')"><span class="si-icon">⭐</span>Event<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('activity')"><span class="si-icon">📈</span>Activity<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('gallery')"><span class="si-icon">🖼️</span>Gallery<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('blog')"><span class="si-icon">📖</span>Blog<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('poll')"><span class="si-icon">✅</span>Poll<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('birthday')"><span class="si-icon">🎂</span>Birthday<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('onlineclass')"><span class="si-icon">🎬</span>Online
+                    Class<span class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('query')"><span class="si-icon">❓</span>Query<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('homework')"><span class="si-icon">📚</span>Homework<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('news')"><span class="si-icon">📰</span>News<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('behavior')"><span class="si-icon">👤</span>Behavior<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('fee')"><span class="si-icon">💰</span>Fee<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('result')"><span class="si-icon">🏆</span>Result<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('attendance')"><span
+                        class="si-icon">✔️</span>Attendance<span class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('profile')"><span class="si-icon">👤</span>Profile<span
+                        class="si-arrow">›</span></button>
+                <button class="sidebar-item" onclick="goMenu('studentinfo')"><span class="si-icon">🪪</span>Student
+                    Info<span class="si-arrow">›</span></button>
+                <div class="sidebar-divider"></div>
+                <button class="sidebar-item sidebar-logout" onclick="doLogout()"><span
+                        class="si-icon">🚪</span>Logout</button>
+            </div>
+        </div>
+
+        <!-- ═══ TOAST ═══ -->
+        <div id="toast"></div>
+    </div>
+
+    <script>
+        // ── STATE ──
+        let currentUser = null;
+        let currentView = 'login';
+        let prevView = 'dashboard';
+        const DEMO = { email: 'student@school.com', password: '123456', name: 'Arjun Kumar', role: 'student', phone: '9876543210' };
+        let queryHistory = [];
+        let pollAnswers = {};
+        let studentData = JSON.parse(localStorage.getItem('schoolapp_student_info')) || {
+            name: 'Arjun Kumar',
+            class: '10th - A',
+            roll: '01',
+            age: '16 Years',
+            dob: '12 Mar 2009',
+            bloodGroup: 'B+',
+            gender: 'Male',
+            regNo: 'TN2025010087',
+            aadharNo: 'XXXX-XXXX-4521',
+            nationality: 'Indian',
+            religion: 'Hindu',
+            community: 'OBC',
+            hobbies: 'Cricket, Reading',
+            school: 'Tamil Nadu Govt. School',
+            standard: '10th Grade - Section A',
+            admissionNo: 'ADM-2020-0042',
+            joinedYear: '2020',
+            teacher: 'Mrs. Lakshmi',
+            fatherName: 'Rajesh Kumar',
+            fatherOcc: 'Government Employee',
+            fatherPhone: '9876543210',
+            fatherEmail: 'rajesh@gmail.com',
+            motherName: 'Priya Kumar',
+            motherOcc: 'Homemaker',
+            motherPhone: '9865321470',
+            motherEmail: 'priya@gmail.com',
+            address: '42, Main Street, Arimalam, Pudukkottai, Tamil Nadu - 621 713'
+        };
+        let isEditingStudent = false;
+
+        // ── NAVIGATION ──
+        function goTo(view) {
+            prevView = currentView;
+            document.querySelectorAll('.view').forEach(v => {
+                v.classList.remove('active');
+                v.classList.remove('no-scroll');
+            });
+            const el = document.getElementById('view-' + view);
+            if (el) {
+                el.classList.add('active');
+                if (view === 'login' || view === 'register' || view === 'loading') {
+                    el.classList.add('no-scroll');
+                }
+                currentView = view;
+                initView(view);
+            }
+            closeSidebar();
+        }
+        function goBack() { goTo(prevView || 'dashboard'); }
+        function goMenu(view) { closeSidebar(); goTo(view); }
+
+        function initView(view) {
+            if (view === 'dashboard') { updateDashboard(); }
+            else if (view === 'myclass') { renderMyClass(); }
+            else if (view === 'assignment') { renderAssignments(); }
+            else if (view === 'circular') { renderCircular(); }
+            else if (view === 'calendar') { renderCalendar(); }
+            else if (view === 'event') { renderEvents(); }
+            else if (view === 'activity') { renderActivity(); }
+            else if (view === 'gallery') { renderGallery(); }
+            else if (view === 'blog') { renderBlog(); }
+            else if (view === 'poll') { renderPoll(); }
+            else if (view === 'birthday') { renderBirthday(); }
+            else if (view === 'onlineclass') { renderOnlineClass(); }
+            else if (view === 'homework') { renderHomework(); }
+            else if (view === 'news') { renderNews(); }
+            else if (view === 'behavior') { renderBehavior(); }
+            else if (view === 'fee') { renderFee(); }
+            else if (view === 'result') { renderResult(); }
+            else if (view === 'attendance') { renderAttendance(); }
+            else if (view === 'profile') { renderProfile(); }
+            else if (view === 'notifications') { renderNotifications(); }
+            else if (view === 'query') { renderQueryHistory(); }
+            else if (view === 'studentinfo') { renderStudentInfo(); }
+        }
+
+        // ── AUTH ──
+        function doLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-pass').value;
+            const err = document.getElementById('login-error');
+            if (!email || !pass) { showAlert(err, 'Please fill in all fields.'); return; }
+            // Accept demo or any registered user
+            const stored = localStorage.getItem('schoolapp_user');
+            const users = stored ? JSON.parse(stored) : [];
+            const found = users.find(u => u.email === email && u.password === pass)
+                || (email === DEMO.email && pass === DEMO.password ? DEMO : null);
+            if (found) {
+                currentUser = found;
+                err.style.display = 'none';
+                document.getElementById('login-email').value = '';
+                document.getElementById('login-pass').value = '';
+                // Show loading screen for 3 seconds
+                document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+                document.getElementById('view-loading').classList.add('active');
+                setTimeout(() => { document.getElementById('load-bar').style.width = '100%'; }, 50);
+                setTimeout(() => { goTo('dashboard'); }, 3000);
+            } else {
+                showAlert(err, 'Invalid email or password. Try demo: student@school.com / 123456');
+            }
+        }
+
+        function doRegister() {
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const pass = document.getElementById('reg-pass').value;
+            const role = document.getElementById('reg-role').value;
+            const err = document.getElementById('reg-error');
+            const suc = document.getElementById('reg-success');
+            if (!name || !email || !pass) { showAlert(err, 'Please fill all fields.'); return; }
+            if (pass.length < 6) { showAlert(err, 'Password must be at least 6 characters.'); return; }
+            const stored = localStorage.getItem('schoolapp_user');
+            const users = stored ? JSON.parse(stored) : [];
+            if (users.find(u => u.email === email) || email === DEMO.email) { showAlert(err, 'Email already registered!'); return; }
+            users.push({ name, email, password: pass, role });
+            localStorage.setItem('schoolapp_user', JSON.stringify(users));
+            err.style.display = 'none';
+            suc.style.display = 'block'; suc.textContent = '✅ Account created! Redirecting...';
+
+            // Show loading screen for 3 seconds before going to dashboard
+            setTimeout(() => {
+                currentUser = { name, email, role };
+                document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+                document.getElementById('view-loading').classList.add('active');
+                document.getElementById('load-bar').style.width = '0%';
+                setTimeout(() => { document.getElementById('load-bar').style.width = '100%'; }, 50);
+                setTimeout(() => { goTo('dashboard'); }, 3000);
+            }, 1000);
+        }
+
+        function togglePass(id) {
+            const el = document.getElementById(id);
+            el.type = el.type === 'password' ? 'text' : 'password';
+        }
+
+        function doLogout() {
+            currentUser = null;
+            closeSidebar();
+            goTo('login');
+            toast('Logged out successfully');
+        }
+
+        function showAlert(el, msg) { el.style.display = 'block'; el.textContent = msg; }
+
+        // ── SIDEBAR ──
+        function openSidebar() {
+            document.getElementById('sidebar').classList.add('open');
+            document.getElementById('sidebar-overlay').classList.add('open');
+            if (currentUser) {
+                document.getElementById('sb-name').textContent = currentUser.name || 'Student';
+                document.getElementById('sb-role').textContent = currentUser.role || 'student';
+            }
+        }
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebar-overlay').classList.remove('open');
+        }
+
+        // ── TOAST ──
+        let toastTimer;
+        function toast(msg, type = '') {
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.className = type;
+            void t.offsetWidth;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+        }
+
+        // ── DASHBOARD ──
+        function updateDashboard() {
+            const n = currentUser ? currentUser.name : 'Student';
+            document.getElementById('dash-welcome').textContent = 'Welcome, ' + n + '!';
+        }
+
+        // ── MY CLASS ──
+        const classStudents = [
+            { emoji: '👦', name: 'Arjun Kumar', roll: '01' }, { emoji: '👧', name: 'Priya Sharma', roll: '02' },
+            { emoji: '👦', name: 'Rahul Patel', roll: '03' }, { emoji: '👧', name: 'Anjali Singh', roll: '04' },
+            { emoji: '👦', name: 'Vikram Nair', roll: '05' }, { emoji: '👧', name: 'Deepa Menon', roll: '06' },
+            { emoji: '👦', name: 'Karthik Raj', roll: '07' }, { emoji: '👧', name: 'Meena Kumari', roll: '08' },
+            { emoji: '👦', name: 'Suresh Babu', roll: '09' }, { emoji: '👧', name: 'Kavitha Devi', roll: '10' },
+            { emoji: '👦', name: 'Mohan Das', roll: '11' }, { emoji: '👧', name: 'Lakshmi Iyer', roll: '12' },
+        ];
+        function renderMyClass() {
+            document.getElementById('class-list').innerHTML = classStudents.map(s => `
+    <div class="class-student">
+      <div class="cs-avatar" style="background:var(--orange-mid)">${s.emoji}</div>
+      <div><div class="cs-name">${s.name}</div><div class="cs-roll">Roll No: ${s.roll}</div></div>
+      <span class="badge badge-green" style="margin-left:auto">Present</span>
+    </div>`).join('');
+        }
+
+        // ── ASSIGNMENTS ──
+        const assignments = [
+            { title: 'Math Chapter 5 - Algebra', subject: 'Mathematics', due: 'May 10, 2025', status: 'pending', priority: 'high', desc: 'Solve exercises 5.1 to 5.4 from textbook. Show all working steps.' },
+            { title: 'English Essay - My School', subject: 'English', due: 'May 12, 2025', status: 'pending', priority: 'medium', desc: 'Write a 500-word essay about your school life and experience.' },
+            { title: 'Science Lab Report', subject: 'Science', due: 'Apr 28, 2025', status: 'completed', priority: 'low', desc: 'Document your observations from the photosynthesis experiment.' },
+            { title: 'History Timeline', subject: 'Social Studies', due: 'May 15, 2025', status: 'pending', priority: 'medium', desc: 'Create a detailed timeline of Indian Independence Movement.' },
+            { title: 'Tamil Grammar', subject: 'Tamil', due: 'May 8, 2025', status: 'completed', priority: 'low', desc: 'Complete exercises on வினைச்சொல் from chapter 4.' },
+        ];
+        function renderAssignments() {
+            document.getElementById('assign-list').innerHTML = assignments.map(a => `
+    <div class="section-item">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <div class="section-item-title" style="flex:1">${a.title}</div>
+        <span class="badge ${a.status === 'completed' ? 'badge-green' : 'badge-orange'}" style="margin-left:8px;flex-shrink:0">${a.status}</span>
+      </div>
+      <div class="section-item-sub">${a.desc}</div>
+      <div style="display:flex;justify-content:space-between;margin-top:10px;">
+        <span class="badge badge-blue">${a.subject}</span>
+        <span style="font-size:12px;color:var(--orange);font-weight:700">Due: ${a.due}</span>
+      </div>
+    </div>`).join('');
+        }
+
+        // ── CIRCULAR ──
+        const circulars = [
+            { title: 'Annual Day Celebration', date: 'May 1, 2025', emoji: '🎉', body: 'Annual Day will be held on May 20th at 5 PM in the school auditorium. All parents are cordially invited to attend.' },
+            { title: 'Summer Vacation Notice', date: 'Apr 28, 2025', emoji: '☀️', body: 'School will remain closed from May 25 to June 10 for summer vacation. Classes resume on June 11, 2025.' },
+            { title: 'PTM Schedule', date: 'Apr 20, 2025', emoji: '👨‍👩‍👦', body: 'Parent-Teacher Meeting is scheduled for May 5th, 2025 from 9 AM to 1 PM. Parents must carry their ward\'s report card.' },
+            { title: 'Exam Timetable Released', date: 'Apr 15, 2025', emoji: '📝', body: 'Final examination timetable has been released. Please check the school notice board or website for detailed schedule.' },
+        ];
+        function renderCircular() {
+            document.getElementById('circular-list').innerHTML = circulars.map(c => `
+    <div class="news-item">
+      <div class="news-img">${c.emoji}</div>
+      <div class="news-body">
+        <div class="news-title">${c.title}</div>
+        <div class="news-sub">${c.body}</div>
+        <div class="news-date">📅 ${c.date}</div>
+      </div>
+    </div>`).join('');
+        }
+
+        // ── CALENDAR ──
+        let calDate = new Date();
+        function renderCalendar() {
+            const eventDays = [5, 10, 15, 22, 28];
+            const d = calDate;
+            const year = d.getFullYear(), month = d.getMonth();
+            const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const first = new Date(year, month, 1).getDay();
+            const total = new Date(year, month + 1, 0).getDate();
+            const today = new Date();
+            let html = `<div class="cal-month-nav">
+    <button class="cal-nav-btn" onclick="calPrev()">‹</button>
+    <div class="cal-month-title">${months[month]} ${year}</div>
+    <button class="cal-nav-btn" onclick="calNext()">›</button>
+  </div>
+  <div class="cal-grid">`;
+            days.forEach(d => html += `<div class="cal-day-label">${d}</div>`);
+            for (let i = 0; i < first; i++) html += `<div class="cal-day empty"></div>`;
+            for (let i = 1; i <= total; i++) {
+                const isToday = today.getDate() === i && today.getMonth() === month && today.getFullYear() === year;
+                const hasEvt = eventDays.includes(i);
+                html += `<div class="cal-day${isToday ? ' today' : ''}${hasEvt ? ' has-event' : ''}">${i}</div>`;
+            }
+            html += '</div>';
+            document.getElementById('calendar-widget').innerHTML = html;
+            document.getElementById('cal-events-list').innerHTML = [
+                { day: 'May 5', title: 'PTM Meeting', time: '9 AM' },
+                { day: 'May 10', title: 'Science Lab', time: '10 AM' },
+                { day: 'May 15', title: 'Sports Day', time: '9 AM' },
+                { day: 'May 22', title: 'Science Exhibition', time: '10 AM' },
+                { day: 'May 28', title: 'Term End Exams', time: '9 AM' },
+            ].map(e => `<div class="att-row"><div><div style="font-weight:700;font-size:14px">${e.title}</div><div style="font-size:12px;color:var(--gray-500)">${e.time}</div></div><span class="badge badge-orange">${e.day}</span></div>`).join('');
+        }
+        function calPrev() { calDate = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1); renderCalendar(); }
+        function calNext() { calDate = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 1); renderCalendar(); }
+
+        // ── EVENTS ──
+        const events = [
+            { day: '15', mon: 'MAY', title: 'Annual Sports Day', time: '9:00 AM – 4:00 PM', loc: 'School Ground', type: 'Sports', emoji: '🏅' },
+            { day: '20', mon: 'MAY', title: 'Annual Day Celebration', time: '5:00 PM – 8:00 PM', loc: 'School Auditorium', type: 'Cultural', emoji: '🎭' },
+            { day: '22', mon: 'MAY', title: 'Science Exhibition', time: '10:00 AM – 2:00 PM', loc: 'Main Hall', type: 'Academic', emoji: '🔬' },
+            { day: '28', mon: 'MAY', title: 'Term End Exams Begin', time: '9:00 AM', loc: 'Classrooms', type: 'Exam', emoji: '📝' },
+            { day: '05', mon: 'JUN', title: 'Results Announcement', time: '11:00 AM', loc: 'Assembly Hall', type: 'Academic', emoji: '🏆' },
+        ];
+        function renderEvents() {
+            document.getElementById('events-list').innerHTML = events.map(e => `
+    <div class="event-item" style="align-items:center">
+      <div class="event-date-box"><div class="event-day">${e.day}</div><div class="event-mon">${e.mon}</div></div>
+      <div style="flex:1">
+        <div class="event-title">${e.emoji} ${e.title}</div>
+        <div class="event-meta">🕐 ${e.time}</div>
+        <div class="event-meta">📍 ${e.loc}</div>
+      </div>
+      <span class="badge badge-orange">${e.type}</span>
+    </div>`).join('');
+        }
+
+        // ── ACTIVITY ──
+        const activities = [
+            { title: 'Assignment Submitted', date: 'Apr 29, 2025', body: 'Science lab report submitted successfully. Marked complete by teacher.' },
+            { title: 'Attendance Marked', date: 'Apr 28, 2025', body: 'Present for all 6 periods. Good attendance maintained this week.' },
+            { title: 'Result Published', date: 'Apr 25, 2025', body: 'Unit Test 3 results published. Scored 87/100 in Mathematics.' },
+            { title: 'Event Participation', date: 'Apr 20, 2025', body: 'Participated in inter-school debate competition. Won 2nd prize!' },
+            { title: 'Fee Payment', date: 'Apr 15, 2025', body: 'April installment of ₹4,000 successfully received.' },
+        ];
+        function renderActivity() {
+            document.getElementById('activity-list').innerHTML = activities.map((a, i) => `
+    <div class="activity-item">
+      <div class="act-timeline"><div class="act-dot"></div>${i < activities.length - 1 ? '<div class="act-line"></div>' : ''}</div>
+      <div class="act-content">
+        <div class="act-title">${a.title}</div>
+        <div class="act-date">${a.date}</div>
+        <div class="act-body">${a.body}</div>
+      </div>
+    </div>`).join('');
+        }
+
+        // ── GALLERY ──
+        const galleryEmojis1 = ['🎭', '🎨', '🏃', '📚', '🎵', '🏆', '🎯', '🌿', '🔬'];
+        const galleryEmojis2 = ['⚽', '🏏', '🏸', '🥊', '🎽', '🏅', '🤸', '🚴', '🏊'];
+        function renderGallery() {
+            document.getElementById('gallery-grid').innerHTML = galleryEmojis1.map(e => `<div class="gallery-cell">${e}</div>`).join('');
+            document.getElementById('gallery-grid2').innerHTML = galleryEmojis2.map(e => `<div class="gallery-cell">${e}</div>`).join('');
+        }
+
+        // ── BLOG ──
+        const blogs = [
+            { emoji: '📚', title: 'Tips for Better Study Habits', date: 'Apr 28, 2025', body: 'Effective study habits are the key to academic success. Learn how to manage your time and stay focused during study sessions.' },
+            { emoji: '🌿', title: 'Importance of Physical Education', date: 'Apr 20, 2025', body: 'Physical education is not just about games. It builds discipline, teamwork, and a healthy body-mind connection for students.' },
+            { emoji: '🔬', title: 'Science Fair Winners 2025', date: 'Apr 15, 2025', body: 'Congratulations to all participants of our annual science fair! This year we saw amazing projects on solar energy and water conservation.' },
+            { emoji: '🎭', title: 'Cultural Event Highlights', date: 'Apr 10, 2025', body: 'The annual cultural festival was a grand success with over 500 students participating in various artistic and cultural activities.' },
+        ];
+        function renderBlog() {
+            document.getElementById('blog-list').innerHTML = blogs.map(b => `
+    <div class="news-item">
+      <div class="news-img">${b.emoji}</div>
+      <div class="news-body">
+        <div class="news-title">${b.title}</div>
+        <div class="news-sub">${b.body}</div>
+        <div class="news-date">📅 ${b.date}</div>
+      </div>
+    </div>`).join('');
+        }
+
+        // ── POLL ──
+        const polls = [
+            { q: 'Which subject do you enjoy the most?', opts: ['Mathematics', 'Science', 'English', 'Social Studies'], votes: [42, 35, 28, 15] },
+            { q: 'Preferred time for online classes?', opts: ['Morning (9-11 AM)', 'Afternoon (2-4 PM)', 'Evening (5-7 PM)'], votes: [55, 30, 25] },
+            { q: 'Rate the school canteen food', opts: ['Excellent', 'Good', 'Average', 'Poor'], votes: [30, 48, 20, 12] },
+        ];
+        function renderPoll() {
+            document.getElementById('poll-container').innerHTML = polls.map((p, pi) => {
+                const total = p.votes.reduce((a, b) => a + b, 0);
+                const sel = pollAnswers[pi];
+                return `<div class="card" style="margin-bottom:14px">
+      <div style="font-size:15px;font-weight:800;color:var(--gray-800);margin-bottom:12px">${p.q}</div>
+      ${p.opts.map((o, oi) => {
+                    const pct = Math.round(p.votes[oi] / total * 100);
+                    return `<div class="poll-opt${sel === oi ? ' selected' : ''}" onclick="votePoll(${pi},${oi})">
+          <div class="poll-opt-radio"></div>
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:700;color:var(--gray-800)">${o}</div>
+            ${sel !== undefined ? `<div class="poll-bar-wrap"><div class="poll-bar" style="width:${pct}%"></div></div>` : ''}
+          </div>
+          ${sel !== undefined ? `<div class="poll-pct">${pct}%</div>` : ''}
+        </div>`;
+                }).join('')}
+      ${sel !== undefined ? `<div style="font-size:12px;color:var(--gray-500);margin-top:8px;text-align:right">${total + 1} votes</div>` : ''}
+    </div>`;
+            }).join('');
+        }
+        function votePoll(pi, oi) { pollAnswers[pi] = oi; renderPoll(); toast('Vote submitted! ✅', 'success'); }
+
+        // ── BIRTHDAY ──
+        const birthdays = [
+            { name: 'Priya Sharma', grade: '10th A', date: 'May 1', emoji: '👧' },
+            { name: 'Rahul Patel', grade: '10th A', date: 'May 3', emoji: '👦' },
+            { name: 'Anjali Singh', grade: '10th B', date: 'May 7', emoji: '👧' },
+            { name: 'Mr. Krishnan', grade: 'Math Teacher', date: 'May 12', emoji: '👨‍🏫' },
+            { name: 'Vikram Nair', grade: '10th A', date: 'May 15', emoji: '👦' },
+        ];
+        function renderBirthday() {
+            document.getElementById('birthday-list').innerHTML = birthdays.map(b => `
+    <div class="bday-item">
+      <div class="bday-emoji">${b.emoji}</div>
+      <div><div class="bday-name">Happy Birthday, ${b.name}! 🎉</div><div class="bday-detail">${b.grade} • ${b.date}</div></div>
+    </div>`).join('');
+        }
+
+        // ── ONLINE CLASS ──
+        const onlineClasses = [
+            { subj: 'Mathematics', topic: 'Quadratic Equations', teacher: 'Mr. Krishnan', time: 'Today, 10:00 AM', link: true },
+            { subj: 'Science', topic: 'Photosynthesis & Respiration', teacher: 'Mrs. Radha', time: 'Today, 11:30 AM', link: true },
+            { subj: 'English', topic: 'Creative Writing Skills', teacher: 'Ms. Anitha', time: 'Today, 2:00 PM', link: false },
+            { subj: 'Social Studies', topic: 'Indian Independence Movement', teacher: 'Mr. Suresh', time: 'Tomorrow, 9:00 AM', link: false },
+        ];
+        function renderOnlineClass() {
+            document.getElementById('online-list').innerHTML = onlineClasses.map(c => `
+    <div class="class-item">
+      <div class="class-item-title">📺 ${c.subj} – ${c.topic}</div>
+      <div class="class-item-meta">👨‍🏫 ${c.teacher} &nbsp;•&nbsp; 🕐 ${c.time}</div>
+      <button class="class-join-btn" onclick="joinClass('${c.subj}')">${c.link ? '🔗 Join Now' : '📅 Upcoming'}</button>
+    </div>`).join('');
+        }
+        function joinClass(s) { toast('Opening ' + s + ' class...', 'success'); }
+
+        // ── QUERY ──
+        function renderQueryHistory() {
+            document.getElementById('query-history').innerHTML = queryHistory.length === 0
+                ? '<div style="text-align:center;color:var(--gray-400);padding:20px">No queries submitted yet</div>'
+                : queryHistory.map(q => `
+      <div class="behavior-item">
+        <div class="behavior-title">${q.subject}</div>
+        <div class="behavior-sub">${q.message}</div>
+        <div style="font-size:12px;color:var(--gray-400);margin-top:6px">${q.date} • <span style="color:var(--orange)">Pending</span></div>
+      </div>`).join('');
+        }
+        function submitQuery() {
+            const s = document.getElementById('query-subject').value.trim();
+            const m = document.getElementById('query-msg').value.trim();
+            if (!s || !m) { toast('Please fill all fields', 'error'); return; }
+            queryHistory.unshift({ subject: s, message: m, date: new Date().toLocaleDateString('en-IN') });
+            document.getElementById('query-subject').value = '';
+            document.getElementById('query-msg').value = '';
+            renderQueryHistory();
+            toast('Query submitted successfully! ✅', 'success');
+        }
+
+        // ── HOMEWORK ──
+        const homeworks = [
+            { subj: 'Math', title: 'Pg. 142 – Ex 6.1 Q1-10', due: 'May 5' },
+            { subj: 'Science', title: 'Draw diagram of human heart', due: 'May 6' },
+            { subj: 'English', title: 'Write 5 sentences using passive voice', due: 'May 7' },
+            { subj: 'Tamil', title: 'பாடல் மனப்பாடம் – பக்கம் 55', due: 'May 8' },
+            { subj: 'Social', title: 'Map activity – Indian rivers', due: 'May 9' },
+        ];
+        function renderHomework() {
+            document.getElementById('hw-list').innerHTML = homeworks.map(h => `
+    <div class="hw-item">
+      <div>
+        <div class="hw-title">${h.title}</div>
+        <div class="hw-due">Due: ${h.due}</div>
+      </div>
+      <span class="hw-subject-tag">${h.subj}</span>
+    </div>`).join('');
+        }
+
+        // ── NEWS ──
+        const news = [
+            { emoji: '🏆', title: 'School Wins State Level Quiz', date: 'Apr 29, 2025', body: 'Our school team won the first prize at the State Level General Knowledge Quiz Competition held in Chennai.' },
+            { emoji: '🌿', title: 'Green School Initiative Launched', date: 'Apr 25, 2025', body: 'Our school has been selected for the Green School Initiative by the Tamil Nadu government for our environmental efforts.' },
+            { emoji: '📚', title: 'New Library Books Arrived', date: 'Apr 20, 2025', body: 'Over 500 new books covering science, literature, and technology have been added to the school library.' },
+            { emoji: '🎨', title: 'Art Competition Results', date: 'Apr 18, 2025', body: 'Inter-school art competition results announced. Our students won 3 gold medals in different categories.' },
+        ];
+        function renderNews() {
+            document.getElementById('news-list').innerHTML = news.map(n => `
+    <div class="news-item">
+      <div class="news-img">${n.emoji}</div>
+      <div class="news-body">
+        <div class="news-title">${n.title}</div>
+        <div class="news-sub">${n.body}</div>
+        <div class="news-date">📅 ${n.date}</div>
+      </div>
+    </div>`).join('');
+        }
+
+        // ── BEHAVIOR ──
+        const behaviors = [
+            { title: 'Excellent Classroom Conduct', date: 'Apr 2025', desc: 'Student demonstrates respectful behavior and actively participates in class discussions.', type: 'positive' },
+            { title: 'Homework Completion Rate: 95%', date: 'Apr 2025', desc: 'Consistently submits homework on time with good quality.', type: 'positive' },
+            { title: 'Sports Participation', date: 'Mar 2025', desc: 'Active participant in school sports events and inter-house competitions.', type: 'positive' },
+            { title: 'Late Submission Note', date: 'Mar 2025', desc: 'Science assignment was submitted 2 days late. Reminder given.', type: 'note' },
+        ];
+        function renderBehavior() {
+            document.getElementById('behavior-list').innerHTML = behaviors.map(b => `
+    <div class="behavior-item" style="border-left-color:${b.type === 'positive' ? 'var(--green)' : 'var(--yellow)'}">
+      <div class="behavior-title">${b.type === 'positive' ? '✅' : '⚠️'} ${b.title}</div>
+      <div class="behavior-sub">${b.desc}</div>
+      <div style="font-size:11px;color:var(--gray-400);margin-top:4px">${b.date}</div>
+    </div>`).join('');
+        }
+
+        // ── FEE ──
+        const feeHistory = [
+            { month: 'January 2025', amount: 4000, status: 'paid', date: 'Jan 5' },
+            { month: 'February 2025', amount: 4000, status: 'paid', date: 'Feb 3' },
+            { month: 'March 2025', amount: 4000, status: 'paid', date: 'Mar 4' },
+            { month: 'April 2025', amount: 4000, status: 'paid', date: 'Apr 5' },
+            { month: 'May 2025', amount: 4000, status: 'pending', date: 'May 10' },
+            { month: 'June 2025', amount: 4000, status: 'upcoming', date: 'Jun 10' },
+        ];
+        function renderFee() {
+            document.getElementById('fee-history').innerHTML = feeHistory.map(f => `
+    <div class="fee-row">
+      <div><div style="font-weight:700;color:var(--gray-800)">${f.month}</div><div style="font-size:12px;color:var(--gray-500)">${f.status === 'paid' ? 'Paid on' : 'Due:'} ${f.date}</div></div>
+      <div style="text-align:right">
+        <div style="font-weight:800;color:var(--gray-800)">₹${f.amount.toLocaleString()}</div>
+        <span class="badge ${f.status === 'paid' ? 'badge-green' : f.status === 'pending' ? 'badge-red' : 'badge-blue'}">${f.status}</span>
+      </div>
+    </div>`).join('');
+        }
+
+        // ── RESULT ──
+        const results = [
+            { exam: 'Unit Test 3', total: 100, obtained: 87, grade: 'A+' },
+            { exam: 'Mid-Term Exam', total: 200, obtained: 172, grade: 'A' },
+            { exam: 'Unit Test 2', total: 100, obtained: 79, grade: 'B+' },
+            { exam: 'Unit Test 1', total: 100, obtained: 83, grade: 'A' },
+        ];
+        const subjects = [
+            { subj: 'Mathematics', marks: 87, total: 100 }, { subj: 'Science', marks: 82, total: 100 },
+            { subj: 'English', marks: 90, total: 100 }, { subj: 'Social Studies', marks: 75, total: 100 }, { subj: 'Tamil', marks: 88, total: 100 },
+        ];
+        function renderResult() {
+            document.getElementById('results-list').innerHTML = results.map(r => `
+    <div class="result-item">
+      <div class="result-head">
+        <div class="result-exam">${r.exam}</div>
+        <div class="result-pct">${Math.round(r.obtained / r.total * 100)}%</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;color:var(--gray-500)">
+        <span>${r.obtained}/${r.total}</span>
+        <span class="badge badge-green">${r.grade}</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${r.obtained / r.total * 100}%"></div></div>
+    </div>`).join('');
+            document.getElementById('subject-results').innerHTML = subjects.map(s => `
+    <div style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+        <span style="font-size:14px;font-weight:700;color:var(--gray-700)">${s.subj}</span>
+        <span style="font-size:14px;font-weight:800;color:var(--gray-800)">${s.marks}/${s.total}</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${s.marks / s.total * 100}%"></div></div>
+    </div>`).join('');
+        }
+
+        // ── ATTENDANCE ──
+        const monthly = [
+            { month: 'January', present: 22, total: 24 }, { month: 'February', present: 19, total: 22 },
+            { month: 'March', present: 24, total: 26 }, { month: 'April', present: 20, total: 22 },
+        ];
+        const recent = [
+            { date: 'Apr 29, Tue', status: 'present' }, { date: 'Apr 28, Mon', status: 'present' },
+            { date: 'Apr 25, Fri', status: 'present' }, { date: 'Apr 24, Thu', status: 'absent' },
+            { date: 'Apr 23, Wed', status: 'present' }, { date: 'Apr 22, Tue', status: 'present' },
+        ];
+        function renderAttendance() {
+            document.getElementById('att-monthly').innerHTML = monthly.map(m => `
+    <div class="att-row">
+      <span style="font-weight:700;color:var(--gray-700)">${m.month}</span>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:100px;background:var(--gray-200);border-radius:8px;height:8px;overflow:hidden">
+          <div style="height:100%;background:var(--orange);width:${m.present / m.total * 100}%;border-radius:8px"></div>
+        </div>
+        <span style="font-weight:800;color:var(--gray-800);font-size:14px">${m.present}/${m.total}</span>
+      </div>
+    </div>`).join('');
+            document.getElementById('att-recent').innerHTML = recent.map(r => `
+    <div class="att-row">
+      <span style="color:var(--gray-600);font-size:14px">${r.date}</span>
+      <span class="badge ${r.status === 'present' ? 'badge-green' : 'badge-red'}">${r.status}</span>
+    </div>`).join('');
+        }
+
+        // ── PROFILE ──
+        // ── PROFILE ──
+        function renderProfile() {
+            if (!currentUser) return;
+            document.getElementById('profile-name').textContent = currentUser.name || 'Student';
+            document.getElementById('profile-role').textContent = (currentUser.role || 'student').charAt(0).toUpperCase() + (currentUser.role || 'student').slice(1);
+            document.getElementById('profile-details').innerHTML = `
+    <div class="profile-row"><div class="profile-key">Full Name</div><div class="profile-val">${currentUser.name || 'Arjun Kumar'}</div></div>
+    <div class="profile-row"><div class="profile-key">Email</div><div class="profile-val">${currentUser.email || 'student@school.com'}</div></div>
+    <div class="profile-row"><div class="profile-key">Phone</div><div class="profile-val">${currentUser.phone || '9876543210'}</div></div>
+    <div class="profile-row"><div class="profile-key">Role</div><div class="profile-val">${(currentUser.role || 'student').charAt(0).toUpperCase() + (currentUser.role || 'student').slice(1)}</div></div>
+    <div class="profile-row"><div class="profile-key">Class</div><div class="profile-val">10th - A</div></div>
+    <div class="profile-row"><div class="profile-key">Roll No</div><div class="profile-val">01</div></div>
+    <div class="profile-row"><div class="profile-key">School</div><div class="profile-val">Tamil Nadu Government School</div></div>
+  `;
+        }
+
+        // ── STUDENT INFO ──
+        function renderStudentInfo() {
+            const header = document.getElementById('student-header-info');
+            const cards = document.getElementById('student-info-cards');
+            const btnEdit = document.getElementById('btn-edit-student');
+            const btnSave = document.getElementById('btn-save-student');
+            const btnCancel = document.getElementById('btn-cancel-student');
+
+            if (!header || !cards) return;
+
+            if (isEditingStudent) {
+                btnEdit.style.display = 'none';
+                btnSave.style.display = 'block';
+                btnCancel.style.display = 'block';
+
+                header.innerHTML = `
+      <div style="font-size:64px;margin-bottom:8px;">🧑‍🎓</div>
+      <input id="edit-std-name" class="form-input" style="text-align:center;font-size:20px;font-weight:900;margin-bottom:8px;" value="${studentData.name}">
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <input id="edit-std-class" class="form-input" style="width:120px;text-align:center;font-size:13px;" value="${studentData.class}">
+        <input id="edit-std-roll" class="form-input" style="width:80px;text-align:center;font-size:13px;" value="${studentData.roll}">
+      </div>
+    `;
+
+                cards.innerHTML = `
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px;">🪪 Personal Information</div>
+        ${renderEditRow('Age', 'age')}
+        ${renderEditRow('Date of Birth', 'dob')}
+        ${renderEditRow('Blood Group', 'bloodGroup')}
+        ${renderEditRow('Gender', 'gender')}
+        ${renderEditRow('Register No.', 'regNo')}
+        ${renderEditRow('Aadhar No.', 'aadharNo')}
+        ${renderEditRow('Nationality', 'nationality')}
+        ${renderEditRow('Religion', 'religion')}
+        ${renderEditRow('Community', 'community')}
+        ${renderEditRow('Hobbies', 'hobbies')}
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px;">🏫 Academic Details</div>
+        ${renderEditRow('School Name', 'school')}
+        ${renderEditRow('Standard', 'standard')}
+        ${renderEditRow('Admission No.', 'admissionNo')}
+        ${renderEditRow('Joined Year', 'joinedYear')}
+        ${renderEditRow('Class Teacher', 'teacher')}
+      </div>
+      <div class="card" style="border-left:4px solid #3b82f6;">
+        <div class="card-title" style="margin-bottom:12px;">👨 Father's Information</div>
+        ${renderEditRow('Father\'s Name', 'fatherName')}
+        ${renderEditRow('Occupation', 'fatherOcc')}
+        ${renderEditRow('Phone Number', 'fatherPhone')}
+        ${renderEditRow('Email', 'fatherEmail')}
+      </div>
+      <div class="card" style="border-left:4px solid #a855f7;">
+        <div class="card-title" style="margin-bottom:12px;">👩 Mother's Information</div>
+        ${renderEditRow('Mother\'s Name', 'motherName')}
+        ${renderEditRow('Occupation', 'motherOcc')}
+        ${renderEditRow('Phone Number', 'motherPhone')}
+        ${renderEditRow('Email', 'motherEmail')}
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px;">🏠 Address</div>
+        <textarea id="edit-std-address" class="form-textarea" style="font-size:14px;min-height:80px;">${studentData.address}</textarea>
+      </div>
+    `;
+            } else {
+                btnEdit.style.display = 'block';
+                btnSave.style.display = 'none';
+                btnCancel.style.display = 'none';
+
+                header.innerHTML = `
+      <div style="font-size:64px;margin-bottom:8px;">🧑‍🎓</div>
+      <div style="font-size:20px;font-weight:900;">${studentData.name}</div>
+      <div style="font-size:13px;opacity:0.85;margin-top:4px;">Class ${studentData.class} &nbsp;|&nbsp; Roll No: ${studentData.roll}</div>
+    `;
+
+                cards.innerHTML = `
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px;">🪪 Personal Information</div>
+        <div class="profile-row"><div class="profile-key">Age</div><div class="profile-val">${studentData.age}</div></div>
+        <div class="profile-row"><div class="profile-key">Date of Birth</div><div class="profile-val">${studentData.dob}</div></div>
+        <div class="profile-row"><div class="profile-key">Blood Group</div><div class="profile-val" style="color:#ef4444;font-weight:800;">🩸 ${studentData.bloodGroup}</div></div>
+        <div class="profile-row"><div class="profile-key">Gender</div><div class="profile-val">${studentData.gender}</div></div>
+        <div class="profile-row"><div class="profile-key">Register No.</div><div class="profile-val">${studentData.regNo}</div></div>
+        <div class="profile-row"><div class="profile-key">Aadhar No.</div><div class="profile-val">${studentData.aadharNo}</div></div>
+        <div class="profile-row"><div class="profile-key">Nationality</div><div class="profile-val">${studentData.nationality}</div></div>
+        <div class="profile-row"><div class="profile-key">Religion</div><div class="profile-val">${studentData.religion}</div></div>
+        <div class="profile-row"><div class="profile-key">Community</div><div class="profile-val">${studentData.community}</div></div>
+        <div class="profile-row"><div class="profile-key">Hobbies</div><div class="profile-val">${studentData.hobbies}</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px;">🏫 Academic Details</div>
+        <div class="profile-row"><div class="profile-key">School Name</div><div class="profile-val">${studentData.school}</div></div>
+        <div class="profile-row"><div class="profile-key">Standard</div><div class="profile-val">${studentData.standard}</div></div>
+        <div class="profile-row"><div class="profile-key">Admission No.</div><div class="profile-val">${studentData.admissionNo}</div></div>
+        <div class="profile-row"><div class="profile-key">Joined Year</div><div class="profile-val">${studentData.joinedYear}</div></div>
+        <div class="profile-row"><div class="profile-key">Class Teacher</div><div class="profile-val">${studentData.teacher}</div></div>
+      </div>
+      <div class="card" style="border-left:4px solid #3b82f6;">
+        <div class="card-title" style="margin-bottom:12px;">👨 Father's Information</div>
+        <div class="profile-row"><div class="profile-key">Father's Name</div><div class="profile-val">${studentData.fatherName}</div></div>
+        <div class="profile-row"><div class="profile-key">Occupation</div><div class="profile-val">${studentData.fatherOcc}</div></div>
+        <div class="profile-row"><div class="profile-key">Phone Number</div>
+          <div class="profile-val">
+            <a href="tel:${studentData.fatherPhone}" style="color:var(--orange);text-decoration:none;font-weight:800;">📞 ${studentData.fatherPhone}</a>
+          </div>
+        </div>
+        <div class="profile-row"><div class="profile-key">Email</div><div class="profile-val">${studentData.fatherEmail}</div></div>
+      </div>
+      <div class="card" style="border-left:4px solid #a855f7;">
+        <div class="card-title" style="margin-bottom:12px;">👩 Mother's Information</div>
+        <div class="profile-row"><div class="profile-key">Mother's Name</div><div class="profile-val">${studentData.motherName}</div></div>
+        <div class="profile-row"><div class="profile-key">Occupation</div><div class="profile-val">${studentData.motherOcc}</div></div>
+        <div class="profile-row"><div class="profile-key">Phone Number</div>
+          <div class="profile-val">
+            <a href="tel:${studentData.motherPhone}" style="color:var(--orange);text-decoration:none;font-weight:800;">📞 ${studentData.motherPhone}</a>
+          </div>
+        </div>
+        <div class="profile-row"><div class="profile-key">Email</div><div class="profile-val">${studentData.motherEmail}</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px;">🏠 Address</div>
+        <div class="profile-row"><div class="profile-key">Address</div><div class="profile-val" style="text-align:right;">${studentData.address}</div></div>
+      </div>
+    `;
+            }
+        }
+
+        function renderEditRow(label, key) {
+            return `<div class="profile-row" style="align-items:center;padding:6px 0;">
+    <div class="profile-key">${label}</div>
+    <input id="edit-std-${key}" class="form-input" style="width:60%;padding:8px 12px;font-size:14px;" value="${studentData[key]}">
+  </div>`;
+        }
+
+        function toggleEditStudent(edit) {
+            isEditingStudent = edit;
+            renderStudentInfo();
+        }
+
+        function saveStudentInfo() {
+            studentData.name = document.getElementById('edit-std-name').value;
+            studentData.class = document.getElementById('edit-std-class').value;
+            studentData.roll = document.getElementById('edit-std-roll').value;
+
+            // Collect other fields
+            const keys = ['age', 'dob', 'bloodGroup', 'gender', 'regNo', 'aadharNo', 'nationality', 'religion', 'community', 'hobbies', 'school', 'standard', 'admissionNo', 'joinedYear', 'teacher', 'fatherName', 'fatherOcc', 'fatherPhone', 'fatherEmail', 'motherName', 'motherOcc', 'motherPhone', 'motherEmail'];
+            keys.forEach(k => {
+                const el = document.getElementById('edit-std-' + k);
+                if (el) studentData[k] = el.value;
+            });
+            studentData.address = document.getElementById('edit-std-address').value;
+
+            localStorage.setItem('schoolapp_student_info', JSON.stringify(studentData));
+            isEditingStudent = false;
+            renderStudentInfo();
+            toast('Student info saved successfully! ✅', 'success');
+        }
+
+        // ── NOTIFICATIONS ──
+        const notifs = [
+            { emoji: '📋', title: 'New Assignment Added', body: 'Math Chapter 5 assignment has been posted. Due: May 10', time: '2h ago', unread: true },
+            { emoji: '💰', title: 'Fee Reminder', body: 'May installment of ₹4,000 is due on May 10, 2025', time: '5h ago', unread: true },
+            { emoji: '📅', title: 'Event Reminder', body: 'Annual Sports Day is tomorrow at 9 AM at school ground', time: '1d ago', unread: false },
+            { emoji: '📝', title: 'Exam Timetable', body: 'Final exam timetable has been published. Check the circular.', time: '2d ago', unread: false },
+            { emoji: '🏆', title: 'Result Published', body: 'Unit Test 3 results are now available in the Result section', time: '3d ago', unread: false },
+        ];
+        function renderNotifications() {
+            document.getElementById('notif-list').innerHTML = notifs.map(n => `
+    <div class="section-item" style="${n.unread ? 'border-left:4px solid var(--orange);padding-left:12px' : ''}">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div style="font-size:28px">${n.emoji}</div>
+        <div style="flex:1">
+          <div class="section-item-title">${n.title}${n.unread ? ' <span class="badge badge-orange" style="font-size:10px">New</span>' : ''}</div>
+          <div class="section-item-sub">${n.body}</div>
+          <div style="font-size:11px;color:var(--gray-400);margin-top:6px">${n.time}</div>
+        </div>
+      </div>
+    </div>`).join('');
+        }
+
+        // ── INIT ──
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                if (currentView === 'login') doLogin();
+                else if (currentView === 'register') doRegister();
+            }
+        });
+    </script>
+</body>
+
+</html>
