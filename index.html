@@ -707,113 +707,157 @@
             height: 100vh;
         }
 
-        /* ── INSTITUTIONAL LOGIN STYLE ── */
-        .inst-auth-container {
+        /* ── MODERN AUTH DESIGN ── */
+        .auth-screen-container {
             min-height: 100vh;
-            background: #fff;
+            background: linear-gradient(135deg, #f97316, #ea580c, #dc2626);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 24px;
+            padding: 20px;
         }
 
-        .role-selector {
-            display: flex;
-            gap: 40px;
-            margin-bottom: 24px;
+        .auth-card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 24px;
             width: 100%;
-            max-width: 380px;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .auth-tabs-modern {
+            display: flex;
+            background: #f3f4f6;
+            padding: 6px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+        }
+
+        .auth-tab-modern {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            background: transparent;
+            color: #6b7280;
+            transition: all 0.2s;
+        }
+
+        .auth-tab-modern.active {
+            background: white;
+            color: #f97316;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .modern-role-selector {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 24px;
             justify-content: center;
         }
 
-        .role-option {
+        .modern-role-option {
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 800;
-            color: #444;
+            color: #374151;
             cursor: pointer;
         }
 
-        .role-option input[type="radio"] {
-            width: 24px;
-            height: 24px;
-            accent-color: #007bff;
+        .modern-role-option input[type="radio"] {
+            width: 22px;
+            height: 22px;
+            accent-color: #3b82f6;
             cursor: pointer;
         }
 
-        .inst-input-group {
-            width: 100%;
-            max-width: 500px;
+        .modern-input-group {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 20px;
         }
 
-        .inst-input-wrapper {
-            display: flex;
-            align-items: center;
-            background: #f0f0f0;
-            border: 1px solid #999;
-            padding: 8px 12px;
-            border-radius: 2px;
+        .modern-field-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 8px;
+            display: block;
         }
 
-        .inst-input-icon {
-            width: 40px;
-            height: 40px;
+        .modern-input-wrapper {
+            position: relative;
             display: flex;
             align-items: center;
-            justify-content: center;
-            border-right: 1px solid #999;
+            background: #fff;
+            border: 1.5px solid #f3f4f6;
+            padding: 12px 16px;
+            border-radius: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .modern-input-wrapper:focus-within {
+            border-color: #f97316;
+        }
+
+        .modern-input-icon {
+            font-size: 20px;
             margin-right: 12px;
-            font-size: 24px;
-            color: #333;
+            color: #9ca3af;
         }
 
-        .inst-input {
+        .modern-input {
             flex: 1;
-            background: transparent;
             border: none;
             outline: none;
-            font-size: 20px;
-            color: #333;
-            padding: 8px 0;
-            font-family: serif;
+            font-size: 16px;
+            color: #1f2937;
+            background: transparent;
         }
 
-        .inst-domain {
-            font-size: 24px;
-            color: #000;
-            margin-left: 10px;
-            white-space: nowrap;
+        .modern-domain {
+            font-size: 16px;
+            color: #6b7280;
+            margin-left: 8px;
+            font-weight: 600;
         }
 
-        .btn-inst-login {
-            background: #b22222;
+        .btn-modern-auth {
+            background: #f97316;
             color: white;
             border: none;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: 800;
+            border-radius: 18px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.1s, background 0.2s;
+        }
+
+        .btn-modern-auth:active {
+            transform: scale(0.98);
+        }
+
+        .btn-modern-auth:hover {
+            background: #ea580c;
+        }
+
+        .modern-demo-box {
+            margin-top: 24px;
             padding: 16px;
-            font-size: 22px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 16px;
-            transition: background 0.2s;
-            width: 100%;
-        }
-
-        .btn-inst-login:hover {
-            background: #8b0000;
-        }
-
-        .auth-toggle-link {
-            margin-top: 20px;
-            color: #0066cc;
-            text-decoration: underline;
-            cursor: pointer;
-            font-weight: 700;
+            background: #f9fafb;
+            border: 1px dashed #e5e7eb;
+            border-radius: 14px;
+            font-size: 13px;
+            color: #4b5563;
         }
 
         /* ── ATTENDANCE CIRCLE ── */
@@ -1515,42 +1559,48 @@
 
         <!-- ═══ LOGIN ═══ -->
         <div id="view-login" class="view active no-scroll">
-            <div class="inst-auth-container">
-                <div class="role-selector">
-                    <label class="role-option">
-                        <input type="radio" name="login-role" value="staff" onchange="updateSelectedRole('staff')">
-                        Staff
-                    </label>
-                    <label class="role-option">
-                        <input type="radio" name="login-role" value="student" checked
-                            onchange="updateSelectedRole('student')"> Student
-                    </label>
-                </div>
-
-                <div class="inst-input-group">
-                    <div id="login-error" class="alert alert-error" style="display:none"></div>
-
-                    <div class="inst-input-wrapper">
-                        <div class="inst-input-icon">👤</div>
-                        <input id="login-email" type="text" class="inst-input" placeholder="Username" />
-                        <span class="inst-domain">@sairamit.edu.in</span>
+            <div class="auth-screen-container">
+                <div class="auth-card">
+                    <div class="auth-tabs-modern">
+                        <button class="auth-tab-modern active" onclick="goTo('login')">Sign In</button>
+                        <button class="auth-tab-modern" onclick="goTo('register')">Sign Up</button>
                     </div>
 
-                    <div class="inst-input-wrapper">
-                        <div class="inst-input-icon">🔑</div>
-                        <input id="login-pass" type="password" class="inst-input" placeholder="Password" />
+                    <div class="modern-role-selector">
+                        <label class="modern-role-option">
+                            <input type="radio" name="login-role" value="staff" onchange="updateSelectedRole('staff')"> Staff
+                        </label>
+                        <label class="modern-role-option">
+                            <input type="radio" name="login-role" value="student" checked onchange="updateSelectedRole('student')"> Student
+                        </label>
                     </div>
 
-                    <button class="btn-inst-login" onclick="doLogin()">Login</button>
+                    <div class="modern-input-group">
+                        <div id="login-error" class="alert alert-error" style="display:none"></div>
 
-                    <div style="text-align:center; margin-top:16px;">
-                        <span class="auth-toggle-link" onclick="goTo('register')">New user? Sign Up here</span>
-                    </div>
+                        <div>
+                            <label class="modern-field-label">Username</label>
+                            <div class="modern-input-wrapper">
+                                <span class="modern-input-icon">👤</span>
+                                <input id="login-email" type="text" class="modern-input" placeholder="Enter username" />
+                                <span class="modern-domain">@sairamit.edu.in</span>
+                            </div>
+                        </div>
 
-                    <div id="demo-info" class="demo-box"
-                        style="margin-top: 24px; border: 1px dashed #ccc; padding: 12px; background: #f9f9f9;">
-                        <strong>Quick Demo:</strong><br />
-                        User: <strong id="demo-email">student</strong> | Pass: <strong>123456</strong>
+                        <div>
+                            <label class="modern-field-label">Password</label>
+                            <div class="modern-input-wrapper">
+                                <span class="modern-input-icon">🔒</span>
+                                <input id="login-pass" type="password" class="modern-input" placeholder="••••••••" />
+                            </div>
+                        </div>
+
+                        <button class="btn-modern-auth" onclick="doLogin()">Sign In</button>
+
+                        <div id="demo-info" class="modern-demo-box">
+                            <strong>Quick Demo:</strong><br />
+                            User: <strong id="demo-email">student</strong> | Pass: <strong>123456</strong>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1558,45 +1608,52 @@
 
         <!-- ═══ REGISTER ═══ -->
         <div id="view-register" class="view no-scroll">
-            <div class="inst-auth-container">
-                <h2 style="margin-bottom: 24px; font-weight: 800; color: #b22222;">Registration</h2>
-
-                <div class="role-selector">
-                    <label class="role-option">
-                        <input type="radio" name="reg-role-radio" value="staff" onchange="updateSelectedRole('staff')">
-                        Staff
-                    </label>
-                    <label class="role-option">
-                        <input type="radio" name="reg-role-radio" value="student" checked
-                            onchange="updateSelectedRole('student')"> Student
-                    </label>
-                </div>
-
-                <div class="inst-input-group">
-                    <div id="reg-error" class="alert alert-error" style="display:none"></div>
-                    <div id="reg-success" class="alert alert-success" style="display:none"></div>
-
-                    <div class="inst-input-wrapper">
-                        <div class="inst-input-icon">👤</div>
-                        <input id="reg-name" type="text" class="inst-input" placeholder="Full Name" />
+            <div class="auth-screen-container">
+                <div class="auth-card">
+                    <div class="auth-tabs-modern">
+                        <button class="auth-tab-modern" onclick="goTo('login')">Sign In</button>
+                        <button class="auth-tab-modern active" onclick="goTo('register')">Sign Up</button>
                     </div>
 
-                    <div class="inst-input-wrapper">
-                        <div class="inst-input-icon">✉️</div>
-                        <input id="reg-email" type="text" class="inst-input" placeholder="Username" />
-                        <span class="inst-domain">@sairamit.edu.in</span>
+                    <div class="modern-role-selector">
+                        <label class="modern-role-option">
+                            <input type="radio" name="reg-role-radio" value="staff" onchange="updateSelectedRole('staff')"> Staff
+                        </label>
+                        <label class="modern-role-option">
+                            <input type="radio" name="reg-role-radio" value="student" checked onchange="updateSelectedRole('student')"> Student
+                        </label>
                     </div>
 
-                    <div class="inst-input-wrapper">
-                        <div class="inst-input-icon">🔑</div>
-                        <input id="reg-pass" type="password" class="inst-input" placeholder="Password" />
-                    </div>
+                    <div class="modern-input-group">
+                        <div id="reg-error" class="alert alert-error" style="display:none"></div>
+                        <div id="reg-success" class="alert alert-success" style="display:none"></div>
 
-                    <button class="btn-inst-login" onclick="doRegister()">Sign Up</button>
+                        <div>
+                            <label class="modern-field-label">Full Name</label>
+                            <div class="modern-input-wrapper">
+                                <span class="modern-input-icon">👤</span>
+                                <input id="reg-name" type="text" class="modern-input" placeholder="Enter full name" />
+                            </div>
+                        </div>
 
-                    <div style="text-align:center; margin-top:16px;">
-                        <span class="auth-toggle-link" onclick="goTo('login')">Already have an account? Login
-                            here</span>
+                        <div>
+                            <label class="modern-field-label">Username</label>
+                            <div class="modern-input-wrapper">
+                                <span class="modern-input-icon">✉️</span>
+                                <input id="reg-email" type="text" class="modern-input" placeholder="Enter username" />
+                                <span class="modern-domain">@sairamit.edu.in</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="modern-field-label">Password</label>
+                            <div class="modern-input-wrapper">
+                                <span class="modern-input-icon">🔒</span>
+                                <input id="reg-pass" type="password" class="modern-input" placeholder="••••••••" />
+                            </div>
+                        </div>
+
+                        <button class="btn-modern-auth" onclick="doRegister()">Sign Up</button>
                     </div>
                 </div>
             </div>
