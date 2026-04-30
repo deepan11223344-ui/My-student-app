@@ -823,10 +823,7 @@
         }
 
         .modern-domain {
-            font-size: 16px;
-            color: #6b7280;
-            margin-left: 8px;
-            font-weight: 600;
+            display: none;
         }
 
         .btn-modern-auth {
@@ -1845,6 +1842,20 @@
             </div>
         </div>
 
+        <!-- ═══ STUDENT LIST (STAFF ONLY) ═══ -->
+        <div id="view-studentlist" class="view" style="flex-direction:column;">
+            <div class="header">
+                <div class="header-row">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                    <h1>Student List</h1>
+                </div>
+                <div style="font-size:12px;opacity:0.8;margin-top:4px;">Alphabetical Order</div>
+            </div>
+            <div class="page-content">
+                <div id="staff-student-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+            </div>
+        </div>
+
         <!-- ═══ MY CLASS ═══ -->
         <div id="view-myclass" class="view" style="flex-direction:column;">
             <div class="header">
@@ -2213,8 +2224,14 @@
                     <!-- Dynamic Cards -->
                 </div>
 
+                <!-- Navigation Buttons -->
+                <div id="student-nav-controls" style="display:flex;justify-content:space-between;margin-bottom:20px;">
+                    <button class="btn-secondary" style="width:48%;" onclick="navigateStudent(-1)">◀ Backward</button>
+                    <button class="btn-secondary" style="width:48%;" onclick="navigateStudent(1)">Forward ▶</button>
+                </div>
+
                 <!-- Action Buttons -->
-                <div style="display:flex;gap:12px;margin-top:20px;">
+                <div style="display:flex;gap:12px;margin-top:10px;">
                     <button id="btn-edit-student" class="btn-secondary" onclick="toggleEditStudent(true)">✏️ Edit
                         Info</button>
                     <button id="btn-save-student" class="btn-primary" onclick="saveStudentInfo()"
@@ -2237,6 +2254,8 @@
             </div>
             <div class="sidebar-body">
                 <button class="sidebar-item" onclick="goMenu('dashboard')"><span class="si-icon">🏠</span>Dashboard<span
+                        class="si-arrow">›</span></button>
+                <button id="sb-studentlist-btn" class="sidebar-item" onclick="goMenu('studentlist')" style="display:none;"><span class="si-icon">📋</span>Student List<span
                         class="si-arrow">›</span></button>
                 <button class="sidebar-item" onclick="goMenu('myclass')"><span class="si-icon">👥</span>My Class<span
                         class="si-arrow">›</span></button>
@@ -2297,35 +2316,21 @@
         const DEMO = { student: { email: 'student', password: '123456', name: 'Arjun Kumar', role: 'student' }, staff: { email: 'staff', password: '123456', name: 'Staff User', role: 'staff' } };
         let queryHistory = [];
         let pollAnswers = {};
-        let studentData = JSON.parse(localStorage.getItem('schoolapp_student_info')) || {
-            name: 'Arjun Kumar',
-            class: '10th - A',
-            roll: '01',
-            age: '16 Years',
-            dob: '12 Mar 2009',
-            bloodGroup: 'B+',
-            gender: 'Male',
-            regNo: 'TN2025010087',
-            aadharNo: 'XXXX-XXXX-4521',
-            nationality: 'Indian',
-            religion: 'Hindu',
-            community: 'OBC',
-            hobbies: 'Cricket, Reading',
-            school: 'Tamil Nadu Govt. School',
-            standard: '10th Grade - Section A',
-            admissionNo: 'ADM-2020-0042',
-            joinedYear: '2020',
-            teacher: 'Mrs. Lakshmi',
-            fatherName: 'Rajesh Kumar',
-            fatherOcc: 'Government Employee',
-            fatherPhone: '9876543210',
-            fatherEmail: 'rajesh@gmail.com',
-            motherName: 'Priya Kumar',
-            motherOcc: 'Homemaker',
-            motherPhone: '9865321470',
-            motherEmail: 'priya@gmail.com',
-            address: '42, Main Street, Arimalam, Pudukkottai, Tamil Nadu - 621 713'
-        };
+        
+        const DEFAULT_STUDENTS = [
+            { id: 1, name: 'Arjun Kumar', roll: '01', class: '10th - A', age: '16 Years', dob: '12 Mar 2009', bloodGroup: 'B+', gender: 'Male', regNo: 'TN2025010087', aadharNo: 'XXXX-XXXX-4521', nationality: 'Indian', religion: 'Hindu', community: 'OBC', hobbies: 'Cricket, Reading', school: 'Tamil Nadu Govt. School', standard: '10th Grade - Section A', admissionNo: 'ADM-2020-0042', joinedYear: '2020', teacher: 'Mrs. Lakshmi', fatherName: 'Rajesh Kumar', fatherOcc: 'Government Employee', fatherPhone: '9876543210', fatherEmail: 'rajesh@gmail.com', motherName: 'Priya Kumar', motherOcc: 'Homemaker', motherPhone: '9865321470', motherEmail: 'priya@gmail.com', address: '42, Main Street, Arimalam, Pudukkottai, Tamil Nadu - 621 713' },
+            { id: 2, name: 'Priya Sharma', roll: '02', class: '10th - A', age: '15 Years', dob: '05 Jan 2010', bloodGroup: 'O+', gender: 'Female', regNo: 'TN2025010088', aadharNo: 'XXXX-XXXX-4522', nationality: 'Indian', religion: 'Hindu', community: 'General', hobbies: 'Dancing, Painting', school: 'Tamil Nadu Govt. School', standard: '10th Grade - Section A', admissionNo: 'ADM-2020-0043', joinedYear: '2020', teacher: 'Mrs. Lakshmi', fatherName: 'Sanjay Sharma', fatherOcc: 'Doctor', fatherPhone: '9876543211', fatherEmail: 'sanjay@gmail.com', motherName: 'Anitha Sharma', motherOcc: 'Teacher', motherPhone: '9865321471', motherEmail: 'anitha@gmail.com', address: '12, North Street, Pudukkottai' },
+            { id: 3, name: 'Rahul Patel', roll: '03', class: '10th - A', age: '16 Years', dob: '22 Jun 2009', bloodGroup: 'A+', gender: 'Male', regNo: 'TN2025010089', aadharNo: 'XXXX-XXXX-4523', nationality: 'Indian', religion: 'Hindu', community: 'OBC', hobbies: 'Gaming, Football', school: 'Tamil Nadu Govt. School', standard: '10th Grade - Section A', admissionNo: 'ADM-2020-0044', joinedYear: '2020', teacher: 'Mrs. Lakshmi', fatherName: 'Mahesh Patel', fatherOcc: 'Business', fatherPhone: '9876543212', fatherEmail: 'mahesh@gmail.com', motherName: 'Sunita Patel', motherOcc: 'Homemaker', motherPhone: '9865321472', motherEmail: 'sunita@gmail.com', address: '8, East Street, Arimalam' },
+            { id: 4, name: 'Anjali Singh', roll: '04', class: '10th - A', age: '15 Years', dob: '14 Feb 2010', bloodGroup: 'B-', gender: 'Female', regNo: 'TN2025010090', aadharNo: 'XXXX-XXXX-4524', nationality: 'Indian', religion: 'Hindu', community: 'General', hobbies: 'Singing, Reading', school: 'Tamil Nadu Govt. School', standard: '10th Grade - Section A', admissionNo: 'ADM-2020-0045', joinedYear: '2020', teacher: 'Mrs. Lakshmi', fatherName: 'Vikram Singh', fatherOcc: 'Engineer', fatherPhone: '9876543213', fatherEmail: 'vikram@gmail.com', motherName: 'Rekha Singh', motherOcc: 'Clerk', motherPhone: '9865321473', motherEmail: 'rekha@gmail.com', address: '25, South Street, Pudukkottai' },
+            { id: 5, name: 'Vikram Nair', roll: '05', class: '10th - A', age: '16 Years', dob: '30 Sep 2009', bloodGroup: 'AB+', gender: 'Male', regNo: 'TN2025010091', aadharNo: 'XXXX-XXXX-4525', nationality: 'Indian', religion: 'Hindu', community: 'OBC', hobbies: 'Chess, Swimming', school: 'Tamil Nadu Govt. School', standard: '10th Grade - Section A', admissionNo: 'ADM-2020-0046', joinedYear: '2020', teacher: 'Mrs. Lakshmi', fatherName: 'Ramesh Nair', fatherOcc: 'Officer', fatherPhone: '9876543214', fatherEmail: 'ramesh@gmail.com', motherName: 'Lakshmi Nair', motherOcc: 'Nurse', motherPhone: '9865321474', motherEmail: 'lakshmi@gmail.com', address: '15, West Cross, Arimalam' },
+            { id: 6, name: 'Deepa Menon', roll: '06', class: '10th - A', age: '15 Years', dob: '12 Dec 2009', bloodGroup: 'O-', gender: 'Female', regNo: 'TN2025010092', aadharNo: 'XXXX-XXXX-4526', nationality: 'Indian', religion: 'Hindu', community: 'General', hobbies: 'Coding, Music', school: 'Tamil Nadu Govt. School', standard: '10th Grade - Section A', admissionNo: 'ADM-2020-0047', joinedYear: '2020', teacher: 'Mrs. Lakshmi', fatherName: 'Prasad Menon', fatherOcc: 'Advocate', fatherPhone: '9876543215', fatherEmail: 'prasad@gmail.com', motherName: 'Sobha Menon', motherOcc: 'Professor', motherPhone: '9865321475', motherEmail: 'sobha@gmail.com', address: '33, Garden Villa, Pudukkottai' },
+            { id: 7, name: 'Karthik Raj', roll: '07', class: '10th - A', age: '16 Years', dob: '18 Aug 2009', bloodGroup: 'B+', gender: 'Male', regNo: 'TN2025010093', aadharNo: 'XXXX-XXXX-4527', nationality: 'Indian', religion: 'Hindu', community: 'SC', hobbies: 'Athletics, Sketching', school: 'Tamil Nadu Govt. School', standard: '10th Grade - Section A', admissionNo: 'ADM-2020-0048', joinedYear: '2020', teacher: 'Mrs. Lakshmi', fatherName: 'Rajendran', fatherOcc: 'Worker', fatherPhone: '9876543216', fatherEmail: 'raj@gmail.com', motherName: 'Saraswathi', motherOcc: 'Homemaker', motherPhone: '9865321476', motherEmail: 'sara@gmail.com', address: '50, Colony Street, Arimalam' },
+            { id: 8, name: 'Meena Kumari', roll: '08', class: '10th - A', age: '15 Years', dob: '25 May 2010', bloodGroup: 'A-', gender: 'Female', regNo: 'TN2025010094', aadharNo: 'XXXX-XXXX-4528', nationality: 'Indian', religion: 'Hindu', community: 'OBC', hobbies: 'Cooking, Gardening', school: 'Tamil Nadu Govt. School', standard: '10th Grade - Section A', admissionNo: 'ADM-2020-0049', joinedYear: '2020', teacher: 'Mrs. Lakshmi', fatherName: 'Murugan', fatherOcc: 'Farmer', fatherPhone: '9876543217', fatherEmail: 'murugan@gmail.com', motherName: 'Valli', motherOcc: 'Homemaker', motherPhone: '9865321477', motherEmail: 'valli@gmail.com', address: '10, River View, Pudukkottai' }
+        ];
+
+        let allStudents = JSON.parse(localStorage.getItem('schoolapp_all_students')) || DEFAULT_STUDENTS;
+        let currentStudentIndex = 0;
+        let sortedStudents = [];
         let isEditingStudent = false;
 
         // ── NAVIGATION ──
@@ -2362,7 +2367,11 @@
         function goMenu(view) { closeSidebar(); goTo(view); }
 
         function initView(view) {
-            if (view === 'dashboard') { updateDashboard(); }
+            if (view === 'dashboard') { 
+                updateDashboard(); 
+                document.getElementById('sb-studentlist-btn').style.display = (currentUser && currentUser.role === 'staff') ? 'flex' : 'none';
+            }
+            else if (view === 'studentlist') { renderStudentList(); }
             else if (view === 'myclass') { renderMyClass(); }
             else if (view === 'assignment') { renderAssignments(); }
             else if (view === 'circular') { renderCircular(); }
@@ -2384,6 +2393,39 @@
             else if (view === 'notifications') { renderNotifications(); }
             else if (view === 'query') { renderQueryHistory(); }
             else if (view === 'studentinfo') { renderStudentInfo(); }
+        }
+
+        function renderStudentList() {
+            const listEl = document.getElementById('staff-student-list');
+            sortedStudents = [...allStudents].sort((a, b) => a.name.localeCompare(b.name));
+            
+            listEl.innerHTML = sortedStudents.map((s, idx) => `
+                <div class="card" onclick="viewStudentAt(${idx})" style="display:flex;align-items:center;gap:16px;cursor:pointer;padding:16px;">
+                    <div style="font-size:32px;background:#fff7ed;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fdba74;">🧑‍🎓</div>
+                    <div style="flex:1;">
+                        <div style="font-weight:800;color:var(--gray-800);font-size:16px;">${s.name}</div>
+                        <div style="font-size:12px;color:var(--gray-500);margin-top:2px;">Roll No: ${s.roll} | Class: ${s.class}</div>
+                    </div>
+                    <span class="si-arrow">›</span>
+                </div>
+            `).join('');
+        }
+
+        function viewStudentAt(index) {
+            currentStudentIndex = index;
+            isEditingStudent = false;
+            goTo('studentinfo');
+        }
+
+        function navigateStudent(offset) {
+            const newIndex = currentStudentIndex + offset;
+            if (newIndex >= 0 && newIndex < sortedStudents.length) {
+                currentStudentIndex = newIndex;
+                isEditingStudent = false;
+                renderStudentInfo();
+            } else {
+                toast(offset > 0 ? 'Last student reached' : 'First student reached');
+            }
         }
 
         // ── AUTH ──
@@ -2899,10 +2941,25 @@
             const btnEdit = document.getElementById('btn-edit-student');
             const btnSave = document.getElementById('btn-save-student');
             const btnCancel = document.getElementById('btn-cancel-student');
+            const navControls = document.getElementById('student-nav-controls');
 
             if (!header || !cards) return;
 
             const isStaff = currentUser && currentUser.role === 'staff';
+            
+            // Define sortedStudents if it doesn't exist (student view)
+            if (sortedStudents.length === 0) {
+                sortedStudents = [...allStudents].sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            let studentData;
+            if (isStaff) {
+                studentData = sortedStudents[currentStudentIndex];
+                navControls.style.display = 'flex';
+            } else {
+                studentData = allStudents.find(s => s.name === currentUser.name) || allStudents[0];
+                navControls.style.display = 'none';
+            }
 
             if (!isStaff) {
                 btnEdit.style.display = 'none';
@@ -2928,38 +2985,38 @@
                 cards.innerHTML = `
       <div class="card">
         <div class="card-title" style="margin-bottom:12px;">🪪 Personal Information</div>
-        ${renderEditRow('Age', 'age')}
-        ${renderEditRow('Date of Birth', 'dob')}
-        ${renderEditRow('Blood Group', 'bloodGroup')}
-        ${renderEditRow('Gender', 'gender')}
-        ${renderEditRow('Register No.', 'regNo')}
-        ${renderEditRow('Aadhar No.', 'aadharNo')}
-        ${renderEditRow('Nationality', 'nationality')}
-        ${renderEditRow('Religion', 'religion')}
-        ${renderEditRow('Community', 'community')}
-        ${renderEditRow('Hobbies', 'hobbies')}
+        ${renderEditRow('Age', 'age', studentData)}
+        ${renderEditRow('Date of Birth', 'dob', studentData)}
+        ${renderEditRow('Blood Group', 'bloodGroup', studentData)}
+        ${renderEditRow('Gender', 'gender', studentData)}
+        ${renderEditRow('Register No.', 'regNo', studentData)}
+        ${renderEditRow('Aadhar No.', 'aadharNo', studentData)}
+        ${renderEditRow('Nationality', 'nationality', studentData)}
+        ${renderEditRow('Religion', 'religion', studentData)}
+        ${renderEditRow('Community', 'community', studentData)}
+        ${renderEditRow('Hobbies', 'hobbies', studentData)}
       </div>
       <div class="card">
         <div class="card-title" style="margin-bottom:12px;">🏫 Academic Details</div>
-        ${renderEditRow('School Name', 'school')}
-        ${renderEditRow('Standard', 'standard')}
-        ${renderEditRow('Admission No.', 'admissionNo')}
-        ${renderEditRow('Joined Year', 'joinedYear')}
-        ${renderEditRow('Class Teacher', 'teacher')}
+        ${renderEditRow('School Name', 'school', studentData)}
+        ${renderEditRow('Standard', 'standard', studentData)}
+        ${renderEditRow('Admission No.', 'admissionNo', studentData)}
+        ${renderEditRow('Joined Year', 'joinedYear', studentData)}
+        ${renderEditRow('Class Teacher', 'teacher', studentData)}
       </div>
       <div class="card" style="border-left:4px solid #3b82f6;">
         <div class="card-title" style="margin-bottom:12px;">👨 Father's Information</div>
-        ${renderEditRow('Father\'s Name', 'fatherName')}
-        ${renderEditRow('Occupation', 'fatherOcc')}
-        ${renderEditRow('Phone Number', 'fatherPhone')}
-        ${renderEditRow('Email', 'fatherEmail')}
+        ${renderEditRow('Father\'s Name', 'fatherName', studentData)}
+        ${renderEditRow('Occupation', 'fatherOcc', studentData)}
+        ${renderEditRow('Phone Number', 'fatherPhone', studentData)}
+        ${renderEditRow('Email', 'fatherEmail', studentData)}
       </div>
       <div class="card" style="border-left:4px solid #a855f7;">
         <div class="card-title" style="margin-bottom:12px;">👩 Mother's Information</div>
-        ${renderEditRow('Mother\'s Name', 'motherName')}
-        ${renderEditRow('Occupation', 'motherOcc')}
-        ${renderEditRow('Phone Number', 'motherPhone')}
-        ${renderEditRow('Email', 'motherEmail')}
+        ${renderEditRow('Mother\'s Name', 'motherName', studentData)}
+        ${renderEditRow('Occupation', 'motherOcc', studentData)}
+        ${renderEditRow('Phone Number', 'motherPhone', studentData)}
+        ${renderEditRow('Email', 'motherEmail', studentData)}
       </div>
       <div class="card">
         <div class="card-title" style="margin-bottom:12px;">🏠 Address</div>
@@ -3029,24 +3086,37 @@
             }
         }
 
-        function renderEditRow(label, key) {
+        function renderEditRow(label, key, data) {
             return `<div class="profile-row" style="align-items:center;padding:6px 0;">
     <div class="profile-key">${label}</div>
-    <input id="edit-std-${key}" class="form-input" style="width:60%;padding:8px 12px;font-size:14px;" value="${studentData[key]}">
+    <input id="edit-std-${key}" class="form-input" style="width:60%;padding:8px 12px;font-size:14px;" value="${data[key]}">
   </div>`;
         }
 
         function toggleEditStudent(edit) {
             isEditingStudent = edit;
+            const btnEdit = document.getElementById('btn-edit-student');
+            const btnSave = document.getElementById('btn-save-student');
+            const btnCancel = document.getElementById('btn-cancel-student');
+
+            if (edit) {
+                btnEdit.style.display = 'none';
+                btnSave.style.display = 'block';
+                btnCancel.style.display = 'block';
+            } else {
+                btnEdit.style.display = 'block';
+                btnSave.style.display = 'none';
+                btnCancel.style.display = 'none';
+            }
             renderStudentInfo();
         }
 
         function saveStudentInfo() {
+            const studentData = sortedStudents[currentStudentIndex];
             studentData.name = document.getElementById('edit-std-name').value;
             studentData.class = document.getElementById('edit-std-class').value;
             studentData.roll = document.getElementById('edit-std-roll').value;
 
-            // Collect other fields
             const keys = ['age', 'dob', 'bloodGroup', 'gender', 'regNo', 'aadharNo', 'nationality', 'religion', 'community', 'hobbies', 'school', 'standard', 'admissionNo', 'joinedYear', 'teacher', 'fatherName', 'fatherOcc', 'fatherPhone', 'fatherEmail', 'motherName', 'motherOcc', 'motherPhone', 'motherEmail'];
             keys.forEach(k => {
                 const el = document.getElementById('edit-std-' + k);
@@ -3054,7 +3124,13 @@
             });
             studentData.address = document.getElementById('edit-std-address').value;
 
-            localStorage.setItem('schoolapp_student_info', JSON.stringify(studentData));
+            // Update in allStudents array
+            const originalIndex = allStudents.findIndex(s => s.id === studentData.id);
+            if (originalIndex !== -1) {
+                allStudents[originalIndex] = studentData;
+            }
+
+            localStorage.setItem('schoolapp_all_students', JSON.stringify(allStudents));
             isEditingStudent = false;
             renderStudentInfo();
             toast('Student info saved successfully! ✅', 'success');
