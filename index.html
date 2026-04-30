@@ -707,6 +707,115 @@
             height: 100vh;
         }
 
+        /* ── INSTITUTIONAL LOGIN STYLE ── */
+        .inst-auth-container {
+            min-height: 100vh;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 24px;
+            width: 100%;
+            max-width: 380px;
+            justify-content: center;
+        }
+
+        .role-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 24px;
+            font-weight: 800;
+            color: #444;
+            cursor: pointer;
+        }
+
+        .role-option input[type="radio"] {
+            width: 24px;
+            height: 24px;
+            accent-color: #007bff;
+            cursor: pointer;
+        }
+
+        .inst-input-group {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .inst-input-wrapper {
+            display: flex;
+            align-items: center;
+            background: #f0f0f0;
+            border: 1px solid #999;
+            padding: 8px 12px;
+            border-radius: 2px;
+        }
+
+        .inst-input-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid #999;
+            margin-right: 12px;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .inst-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 20px;
+            color: #333;
+            padding: 8px 0;
+            font-family: serif;
+        }
+
+        .inst-domain {
+            font-size: 24px;
+            color: #000;
+            margin-left: 10px;
+            white-space: nowrap;
+        }
+
+        .btn-inst-login {
+            background: #b22222;
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 22px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .btn-inst-login:hover {
+            background: #8b0000;
+        }
+
+        .auth-toggle-link {
+            margin-top: 20px;
+            color: #0066cc;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
         /* ── ATTENDANCE CIRCLE ── */
         .att-circle-wrap {
             position: relative;
@@ -1406,38 +1515,42 @@
 
         <!-- ═══ LOGIN ═══ -->
         <div id="view-login" class="view active no-scroll">
-            <div class="auth-screen-container">
-                <h2 class="auth-page-title">School Management App</h2>
-                <div class="auth-box">
-                    <div class="auth-tabs">
-                        <button class="auth-tab active" onclick="goTo('login')">Sign In</button>
-                        <button class="auth-tab" onclick="goTo('register')">Sign Up</button>
-                    </div>
+            <div class="inst-auth-container">
+                <div class="role-selector">
+                    <label class="role-option">
+                        <input type="radio" name="login-role" value="staff" onchange="updateSelectedRole('staff')">
+                        Staff
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="login-role" value="student" checked
+                            onchange="updateSelectedRole('student')"> Student
+                    </label>
+                </div>
 
+                <div class="inst-input-group">
                     <div id="login-error" class="alert alert-error" style="display:none"></div>
 
-                    <div class="form-group">
-                        <label class="form-label">Email</label>
-                        <div class="input-wrapper">
-                            <span class="input-icon">✉️</span>
-                            <input id="login-email" type="email" class="form-input" placeholder="rahul@school.edu" />
-                        </div>
+                    <div class="inst-input-wrapper">
+                        <div class="inst-input-icon">👤</div>
+                        <input id="login-email" type="text" class="inst-input" placeholder="Username" />
+                        <span class="inst-domain">@sairamit.edu.in</span>
                     </div>
 
-                    <div class="form-group">
-                        <label class="form-label">Password</label>
-                        <div class="input-wrapper">
-                            <span class="input-icon">🔒</span>
-                            <input id="login-pass" type="password" class="form-input" placeholder="••••••••" />
-                            <span class="input-eye" onclick="togglePass('login-pass')">👁️</span>
-                        </div>
+                    <div class="inst-input-wrapper">
+                        <div class="inst-input-icon">🔑</div>
+                        <input id="login-pass" type="password" class="inst-input" placeholder="Password" />
                     </div>
 
-                    <button class="btn-primary" onclick="doLogin()">Sign In</button>
+                    <button class="btn-inst-login" onclick="doLogin()">Login</button>
 
-                    <div class="demo-box" style="margin-top: 20px;">
+                    <div style="text-align:center; margin-top:16px;">
+                        <span class="auth-toggle-link" onclick="goTo('register')">New user? Sign Up here</span>
+                    </div>
+
+                    <div id="demo-info" class="demo-box"
+                        style="margin-top: 24px; border: 1px dashed #ccc; padding: 12px; background: #f9f9f9;">
                         <strong>Quick Demo:</strong><br />
-                        Email: <strong>student@school.com</strong> | Pass: <strong>123456</strong>
+                        User: <strong id="demo-email">student</strong> | Pass: <strong>123456</strong>
                     </div>
                 </div>
             </div>
@@ -1445,54 +1558,46 @@
 
         <!-- ═══ REGISTER ═══ -->
         <div id="view-register" class="view no-scroll">
-            <div class="auth-screen-container">
-                <h2 class="auth-page-title">School Management App</h2>
-                <div class="auth-box">
-                    <div class="auth-tabs">
-                        <button class="auth-tab" onclick="goTo('login')">Sign In</button>
-                        <button class="auth-tab active" onclick="goTo('register')">Sign Up</button>
-                    </div>
+            <div class="inst-auth-container">
+                <h2 style="margin-bottom: 24px; font-weight: 800; color: #b22222;">Registration</h2>
 
+                <div class="role-selector">
+                    <label class="role-option">
+                        <input type="radio" name="reg-role-radio" value="staff" onchange="updateSelectedRole('staff')">
+                        Staff
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="reg-role-radio" value="student" checked
+                            onchange="updateSelectedRole('student')"> Student
+                    </label>
+                </div>
+
+                <div class="inst-input-group">
                     <div id="reg-error" class="alert alert-error" style="display:none"></div>
                     <div id="reg-success" class="alert alert-success" style="display:none"></div>
 
-                    <div class="form-group">
-                        <label class="form-label">Full Name</label>
-                        <div class="input-wrapper">
-                            <span class="input-icon">👤</span>
-                            <input id="reg-name" type="text" class="form-input" placeholder="Enter full name" />
-                        </div>
+                    <div class="inst-input-wrapper">
+                        <div class="inst-input-icon">👤</div>
+                        <input id="reg-name" type="text" class="inst-input" placeholder="Full Name" />
                     </div>
 
-                    <div class="form-group">
-                        <label class="form-label">Email</label>
-                        <div class="input-wrapper">
-                            <span class="input-icon">✉️</span>
-                            <input id="reg-email" type="email" class="form-input" placeholder="Enter email" />
-                        </div>
+                    <div class="inst-input-wrapper">
+                        <div class="inst-input-icon">✉️</div>
+                        <input id="reg-email" type="text" class="inst-input" placeholder="Username" />
+                        <span class="inst-domain">@sairamit.edu.in</span>
                     </div>
 
-                    <div class="form-group">
-                        <label class="form-label">Password</label>
-                        <div class="input-wrapper">
-                            <span class="input-icon">🔒</span>
-                            <input id="reg-pass" type="password" class="form-input" placeholder="Create password" />
-                        </div>
+                    <div class="inst-input-wrapper">
+                        <div class="inst-input-icon">🔑</div>
+                        <input id="reg-pass" type="password" class="inst-input" placeholder="Password" />
                     </div>
 
-                    <div class="form-group">
-                        <label class="form-label">Role</label>
-                        <div class="input-wrapper">
-                            <span class="input-icon">🎓</span>
-                            <select id="reg-role" class="form-select" style="padding-left: 48px;">
-                                <option value="student">Student</option>
-                                <option value="parent">Parent</option>
-                                <option value="teacher">Teacher</option>
-                            </select>
-                        </div>
-                    </div>
+                    <button class="btn-inst-login" onclick="doRegister()">Sign Up</button>
 
-                    <button class="btn-primary" onclick="doRegister()">Sign Up</button>
+                    <div style="text-align:center; margin-top:16px;">
+                        <span class="auth-toggle-link" onclick="goTo('login')">Already have an account? Login
+                            here</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2130,8 +2235,9 @@
         // ── STATE ──
         let currentUser = null;
         let currentView = 'login';
-        let prevView = 'dashboard';
-        const DEMO = { email: 'student@school.com', password: '123456', name: 'Arjun Kumar', role: 'student', phone: '9876543210' };
+        let prevView = 'login';
+        let selectedRole = 'student';
+        const DEMO = { student: { email: 'student', password: '123456', name: 'Arjun Kumar', role: 'student' }, staff: { email: 'staff', password: '123456', name: 'Staff User', role: 'staff' } };
         let queryHistory = [];
         let pollAnswers = {};
         let studentData = JSON.parse(localStorage.getItem('schoolapp_student_info')) || {
@@ -2183,6 +2289,18 @@
             }
             closeSidebar();
         }
+
+        function updateSelectedRole(role) {
+            selectedRole = role;
+            // Sync radio buttons across views
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(r => {
+                if (r.value === role) r.checked = true;
+            });
+
+            const demoInfo = document.getElementById('demo-email');
+            if (demoInfo) demoInfo.textContent = role;
+        }
         function goBack() { goTo(prevView || 'dashboard'); }
         function goMenu(view) { closeSidebar(); goTo(view); }
 
@@ -2217,23 +2335,25 @@
             const pass = document.getElementById('login-pass').value;
             const err = document.getElementById('login-error');
             if (!email || !pass) { showAlert(err, 'Please fill in all fields.'); return; }
-            // Accept demo or any registered user
-            const stored = localStorage.getItem('schoolapp_user');
+
+            const stored = localStorage.getItem('schoolapp_users');
             const users = stored ? JSON.parse(stored) : [];
-            const found = users.find(u => u.email === email && u.password === pass)
-                || (email === DEMO.email && pass === DEMO.password ? DEMO : null);
+            const demoUser = DEMO[selectedRole];
+
+            const found = users.find(u => u.email === email && u.password === pass && u.role === selectedRole)
+                || (email === demoUser.email && pass === demoUser.password ? demoUser : null);
+
             if (found) {
                 currentUser = found;
                 err.style.display = 'none';
                 document.getElementById('login-email').value = '';
                 document.getElementById('login-pass').value = '';
-                // Show loading screen for 3 seconds
                 document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
                 document.getElementById('view-loading').classList.add('active');
                 setTimeout(() => { document.getElementById('load-bar').style.width = '100%'; }, 50);
                 setTimeout(() => { goTo('dashboard'); }, 3000);
             } else {
-                showAlert(err, 'Invalid email or password. Try demo: student@school.com / 123456');
+                showAlert(err, 'Invalid ' + selectedRole + ' credentials. Try demo: ' + demoUser.email + ' / 123456');
             }
         }
 
@@ -2241,20 +2361,23 @@
             const name = document.getElementById('reg-name').value.trim();
             const email = document.getElementById('reg-email').value.trim();
             const pass = document.getElementById('reg-pass').value;
-            const role = document.getElementById('reg-role').value;
+            const role = selectedRole;
             const err = document.getElementById('reg-error');
             const suc = document.getElementById('reg-success');
             if (!name || !email || !pass) { showAlert(err, 'Please fill all fields.'); return; }
             if (pass.length < 6) { showAlert(err, 'Password must be at least 6 characters.'); return; }
-            const stored = localStorage.getItem('schoolapp_user');
-            const users = stored ? JSON.parse(stored) : [];
-            if (users.find(u => u.email === email) || email === DEMO.email) { showAlert(err, 'Email already registered!'); return; }
-            users.push({ name, email, password: pass, role });
-            localStorage.setItem('schoolapp_user', JSON.stringify(users));
-            err.style.display = 'none';
-            suc.style.display = 'block'; suc.textContent = '✅ Account created! Redirecting...';
 
-            // Show loading screen for 3 seconds before going to dashboard
+            const stored = localStorage.getItem('schoolapp_users');
+            const users = stored ? JSON.parse(stored) : [];
+            if (users.find(u => u.email === email) || email === DEMO.student.email || email === DEMO.staff.email) {
+                showAlert(err, 'Email already registered!'); return;
+            }
+
+            users.push({ name, email, password: pass, role });
+            localStorage.setItem('schoolapp_users', JSON.stringify(users));
+            err.style.display = 'none';
+            suc.style.display = 'block'; suc.textContent = '✅ ' + (role === 'staff' ? 'Staff' : 'Student') + ' account created! Redirecting...';
+
             setTimeout(() => {
                 currentUser = { name, email, role };
                 document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -2722,10 +2845,19 @@
 
             if (!header || !cards) return;
 
-            if (isEditingStudent) {
+            const isStaff = currentUser && currentUser.role === 'staff';
+
+            if (!isStaff) {
                 btnEdit.style.display = 'none';
-                btnSave.style.display = 'block';
-                btnCancel.style.display = 'block';
+                btnSave.style.display = 'none';
+                btnCancel.style.display = 'none';
+            } else if (!isEditingStudent) {
+                btnEdit.style.display = 'block';
+                btnSave.style.display = 'none';
+                btnCancel.style.display = 'none';
+            }
+
+            if (isEditingStudent && isStaff) {
 
                 header.innerHTML = `
       <div style="font-size:64px;margin-bottom:8px;">🧑‍🎓</div>
